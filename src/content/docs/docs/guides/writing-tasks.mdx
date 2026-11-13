@@ -20,7 +20,7 @@ First, copy and paste the following code into your Hardhat config file:
 import { defineConfig, task } from "hardhat/config";
 
 const printAccounts = task("accounts", "Print the accounts")
-  .setAction(() => import("./tasks/accounts.js"))
+  .setAction(() => import("./tasks/accounts.ts"))
   .build();
 ```
 
