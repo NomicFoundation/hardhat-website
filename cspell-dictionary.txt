@@ -86,3 +86,6 @@ slotnum
 dupn
 swapn
 checksummed
+UUPS
+Initializable
+reinitializer
