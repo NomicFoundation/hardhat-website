@@ -19,7 +19,7 @@ The following options are available even if you don't include any plugins:
 
 ```ts
 // hardhat.config.ts
-import { defineConfig } from "hardhat/config";
+import { configVariable, defineConfig } from "hardhat/config";
 
 export default defineConfig({
   paths: {
@@ -85,7 +85,7 @@ The `solidity` config is an optional field that can be one of the following:
 - An object which describes the configuration for a single compiler. It contains the following keys:
   - `version`: The solc version to use.
   - `settings`: An object with the same schema as the `settings` entry in the [Input JSON](https://docs.soliditylang.org/en/latest/using-the-compiler.html#input-description).
-  - `preferWasm`: If true, forces Hardhat to use the WebAssembly (wasm) build of solc instead of a native binary. This can improve build reproducibility across platforms, at the cost of slower compilation times. This is automatically `true` for the compiler configuration objects in a `production` build profile if the version is lower than `0.8.31`; otherwise `false`.
+  - `preferWasm`: If true, forces Hardhat to use the WebAssembly (wasm) build of solc instead of a native binary. This can improve build reproducibility across platforms, at the cost of slower compilation times. Defaults to `false`, except on ARM64 Linux, where solc has no official native builds for versions lower than `0.8.31`. There, it's automatically `true` for those versions in the compiler configuration objects of a `production` build profile, and for versions lower than `0.5.0` in every build profile.
   - `npmFilesToBuild`: A list of source names for which Hardhat should generate artifacts in addition to your project's own sources.
   - `splitTestsCompilation`: A boolean that controls if the Solidity tests should be built independently from the contracts. Defaults to `false`.
   - `path`: An optional path to a local Solidity compiler. If provided, this will be used instead of downloading a solc version.
@@ -93,14 +93,13 @@ The `solidity` config is an optional field that can be one of the following:
 - An object which describes multiple compilers and their respective configurations. It contains the following:
   - `compilers`: A list of compiler configuration objects like the one above, except for `toolVersionsInBuildInfo`.
   - `overrides`: An optional map of compiler configuration override objects. This maps file names to compiler configuration objects. The configuration objects don't include `toolVersionsInBuildInfo`.
-  - `preferWasm`: See above.
+  - `preferWasm`: See above. It has lower priority than the `preferWasm` field in the compiler configuration or override objects.
   - `npmFilesToBuild`: See above.
   - `splitTestsCompilation`: See above.
   - `toolVersionsInBuildInfo`: If `true`, the version of Hardhat is included in Build Info files. Defaults to `true` for the `production` Build Profile and `false` for all other profiles.
 - An object which describes multiple build profiles and their respective configurations. It contains the following:
   - `profiles`: A map of Build Profile names to compiler configuration objects like either of the two above, except for `splitTestsCompilation`.
   - `npmFilesToBuild`: See above.
-  - `preferWasm`: See above. Defaults to `false`. It has lower priority than the `preferWasm` field in the compiler configuration or override objects.
   - `splitTestsCompilation`: See above.
 
 #### Default EVM Version
@@ -170,7 +169,7 @@ The following options are specific to simulated networks:
 - `loggingEnabled`: A boolean that controls if a simulated network logs every request or not. Default value: `false` for in-process simulated networks, `true` for the simulated network used by the `node` task.
 - `minGasPrice`: The minimum `gasPrice` that a transaction must have. This field must not be present if the `hardfork` is `"london"` or a later one. Default value: `"0"`.
 - `mining`: An object that configures the mining behavior and can have the following fields:
-  - `auto`: a boolean used to enable automine. Default value: `true`.
+  - `auto`: a boolean used to enable automine. Default value: `true`, or `false` if `interval` is set.
   - `interval`: a number or an array with two numbers to enable interval mining. If the value is a number, blocks will be automatically mined every `interval` milliseconds. If the value is an array, blocks will be mined at random intervals between the two numbers.
   - `mempool`: an object with an `order` field that can be set to `"fifo"` or `"priority"`. When set to `"fifo"`, transactions in the mempool are mined in FIFO order. When set to `"priority"`, they will be mined based on the fees paid to the miner. Default value: `"priority"`.
 - `throwOnCallFailures`: A boolean that controls if simulated networks throw on call failures. If this value is `true`, Hardhat will throw combined JavaScript and Solidity stack traces when a call fails. If it is `false`, it will return the call's return data, which can contain a revert reason. Default value: `true`.
@@ -187,7 +186,7 @@ The following options are specific to JSON-RPC networks:
 
 #### HD Wallet config
 
-To use an [HD Wallet](https://github.com/ethereumbook/ethereumbook/blob/develop/05wallets.asciidoc#hd_wallets) with Hardhat you should set your network's `accounts` field to an object with the following fields:
+To use an [HD Wallet](https://github.com/ethereumbook/ethereumbook/blob/develop/src/chapter_5.md#hierarchical-deterministic-wallets-bip-32bip-44) with Hardhat you should set your network's `accounts` field to an object with the following fields:
 
 - `mnemonic`: A required string with the mnemonic phrase of the wallet. Passed in via [configuration variable](/docs/guides/configuration-variables).
 - `path`: The HD parent of all the derived keys. Default value: `"m/44'/60'/0'/0"`.
@@ -200,7 +199,7 @@ For example:
 
 ```ts
 // hardhat.config.ts
-import { defineConfig } from "hardhat/config";
+import { configVariable, defineConfig } from "hardhat/config";
 
 export default defineConfig({
   networks: {
@@ -214,8 +213,6 @@ export default defineConfig({
         initialIndex: 0,
         count: 20,
         passphrase: configVariable("ACCOUNTS_PASSPHRASE"),
-        // only available when network type === "edr-simulated"
-        accountsBalance: 10n ** 18n, // 1 ETH in wei
       },
     },
   },
