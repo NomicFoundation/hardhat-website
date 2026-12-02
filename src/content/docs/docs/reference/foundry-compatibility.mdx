@@ -51,4 +51,6 @@ Foundry's `[profile.<name>]` test settings map to Hardhat's [Test Profiles](/doc
 
 ## Separate build process and test artifacts
 
-Hardhat 3 builds smart contracts and tests as separate build processes. On top of that, it doesn't expose the build artifacts of tests to users, and considers them internal and part of the `cache/` directory.
+By default, Hardhat 3 builds smart contracts and Solidity tests together, and stores the test artifacts in `artifacts/`, next to the contract artifacts. It doesn't consider the artifacts of tests part of its public API, and no types are generated for them.
+
+If you enable [`splitTestsCompilation`](/docs/reference/configuration#solidity-configuration), Hardhat builds contracts and tests as separate build processes, and stores the test artifacts in `cache/test-artifacts`.
