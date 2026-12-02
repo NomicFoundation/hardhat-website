@@ -115,7 +115,7 @@ Just like with `m.call`, the `m.staticCall` method requires you to provide the c
 
 If the function you are calling returns more than one value, `m.staticCall` will return the first one by default. If you need a value other than the first one, you can provide an index or name as the fourth parameter.
 
-To execute this `Future`, Hardhat Ignition won't send any transactions and it will use [`eth_call`](https://ethereum.org/en/developers/docs/apis/json-rpc/#eth_call) instead. Just like every other `Future`, it gets executed once, and the result is recorded.
+To execute this `Future`, Hardhat Ignition won't send any transactions and it will use [`eth_call`](https://ethereum.org/developers/docs/apis/json-rpc/#eth-call) instead. Just like every other `Future`, it gets executed once, and the result is recorded.
 
 ### Reading values from events emitted during `Future` execution
 
