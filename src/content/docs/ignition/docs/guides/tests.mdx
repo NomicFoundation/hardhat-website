@@ -71,7 +71,7 @@ it("should allow setting the start count for new counters", async function () {
 
 ## Using Ignition Modules as fixtures
 
-You can combine Hardhat Ignition with [Hardhat Network Helper's `loadFixture`](/hardhat-network-helpers/docs/reference) to use them to easily define your fixtures by calling `ignition.deploy` within them. The fixture and `loadFixture` must use the same network connection: each call to `network.create()` returns an independent connection, and `loadFixture` only snapshots and restores the state of its own.
+You can combine Hardhat Ignition with [Hardhat Network Helper's `loadFixture`](/hardhat-network-helpers/docs/reference) to use them to easily define your fixtures by calling `ignition.deploy` within them.
 
 ```js
 import { network } from "hardhat";
