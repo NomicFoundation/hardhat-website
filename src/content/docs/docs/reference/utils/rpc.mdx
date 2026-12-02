@@ -5,8 +5,10 @@ description: Utility to send a JSON-RPC request with hhu, the Hardhat utils
 
 Sends a JSON-RPC request to the network selected with `--network`, and prints its result as JSON.
 
+Without `--network`, it uses the `default` [Network Config](/docs/reference/network-manager#calling-it-without-parameters). Unless you've changed it, that's a new simulated network on every run.
+
 - `method`: The JSON-RPC method, like `eth_getBalance`.
-- `params`: The method params, in order. A param that is valid JSON, like `false`, `1` or `{"to":"0x..."}`, is sent as JSON. Anything else, like `0x1` or `latest`, is sent as a string.
+- `params`: The method params, in order. A param that is valid JSON, like `false`, `1` or `'{"to":"0x..."}'`, is sent as JSON. Anything else, like `0x1` or `latest`, is sent as a string. Wrap JSON objects and arrays in single quotes, so your shell keeps the inner quotes.
 
 ```console
 $ npx hhu rpc eth_getBlockByNumber latest false --network sepolia

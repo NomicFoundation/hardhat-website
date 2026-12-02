@@ -5,6 +5,8 @@ description: Utilities to fetch on-chain data with hhu, the Hardhat utils
 
 Utilities to fetch on-chain data. They connect to the network selected with `--network`.
 
+Without `--network`, they use the `default` [Network Config](/docs/reference/network-manager#calling-it-without-parameters). Unless you've changed it, that's a new simulated network on every run.
+
 The ones that read an account accept `--block` to pick the block whose state to use: a number, a hash, or one of `latest`, `pending`, `earliest`, `safe` and `finalized`. It defaults to `latest`.
 
 ## fetch balance
