@@ -24,7 +24,7 @@ export interface HardhatPlugin {
 
   hookHandlers?: HookHandlerCategoryFactories;
 
-  globalOptions?: OptionDefinition[];
+  globalOptions?: GlobalOptionDefinition[];
 
   tasks?: TaskDefinition[];
 }
@@ -65,7 +65,7 @@ For example, if your plugin has different behavior when the user is using `@nomi
 ```ts
 conditionalDependencies: [
   {
-    condition: () => [import("hardhat-viem")],
+    condition: () => [import("@nomicfoundation/hardhat-viem")],
     plugin: () => import("./viem-functionality.js"),
   },
 ],
