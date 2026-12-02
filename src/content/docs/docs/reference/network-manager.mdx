@@ -233,7 +233,7 @@ This method takes the same arguments as `network.create()`, plus two additional 
 
 Calling `await network.createServer()` returns a `JsonRpcServer` object, which provides the following methods:
 
-- `listen()`: Starts the server and returns the `hostname` and `port` being used.
+- `listen()`: Starts the server and returns the `address` and `port` being used.
 - `close()`: Stops the server.
 - `afterClosed()`: Returns a promise that resolves when the server has fully closed. Useful if `close()` is called from another async context.
 

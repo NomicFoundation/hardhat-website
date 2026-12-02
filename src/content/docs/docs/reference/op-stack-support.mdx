@@ -15,7 +15,7 @@ Here's what changes compared to the `l1` Chain Type:
 
 - **Predeploy contracts**: OP Stack predeploy contracts are automatically deployed at genesis. The `L1Block` and `GasPriceOracle` predeploys are fully functional, while other predeploys are present at their expected addresses but will revert if called.
 - **Hardfork schedule**: Instead of Ethereum hardforks like `cancun` or `prague`, the `op` Chain Type uses its own set of OP Stack hardforks. See the [configuration reference](/docs/reference/configuration#network-configuration) for the full list.
-- **Transaction receipts**: Receipts for non-deposit transactions include OP Stack L1 fee fields like `l1GasUsed`, `l1Fee`, `l1GasPrice`, `l1FeeScalar`, and `l1BlobBaseFee`.
+- **Transaction receipts**: Receipts for non-deposit transactions include OP Stack L1 fee fields like `l1GasUsed`, `l1Fee`, `l1GasPrice`, `l1BaseFeeScalar`, `l1BlobBaseFee`, and `l1BlobBaseFeeScalar`.
 
 ## Supported chains
 

@@ -261,7 +261,7 @@ Call [`hardhat_stopImpersonatingAccount`](#hardhat_stopimpersonatingaccount) to 
 
 Returns an object with metadata about the instance of the Hardhat Network. This object contains:
 
-- `clientVersion`: A string identifying the version of Hardhat, for debugging purposes, not meant to be displayed to users.
+- `clientVersion`: A string identifying the version of EDR, Hardhat's simulation engine (e.g. `"edr/0.3.8/revm/43.0.3"`), for debugging purposes, not meant to be displayed to users.
 - `chainId`: The chain's id. Used to sign transactions.
 - `instanceId`: A 0x-prefixed hex-encoded 32 bytes id which uniquely identifies an instance/run of Hardhat Network. Running Hardhat Network more than once (even with the same version and parameters) will always result in different `instanceId`s.
 - `latestBlockNumber`: The latest block's number in Hardhat Network.
