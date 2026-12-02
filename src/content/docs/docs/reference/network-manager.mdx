@@ -167,7 +167,9 @@ export default defineConfig({
   defaultChainType: "op",
   // ... other config ...
   networks: {
-    opHardhat: {},
+    opHardhat: {
+      type: "edr-simulated",
+    },
   },
 });
 ```
