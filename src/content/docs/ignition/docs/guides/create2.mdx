@@ -46,6 +46,7 @@ export default defineConfig({
   // ...rest of your config...
   networks: {
     sepolia: {
+      type: "http",
       url: ALCHEMY_RPC_URL,
       accounts: [SEPOLIA_PRIVATE_KEY],
     },
