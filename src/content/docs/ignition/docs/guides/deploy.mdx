@@ -17,6 +17,8 @@ Hardhat Ignition will load the Ignition Module exported by the file you provided
 
 Before starting to run the deployment, Hardhat Ignition will create a deployment folder under `ignition/deployments/`. By default, the folder will be named `chain-<chainId>`, where `<chainId>` depends on which network Hardhat is connected to.
 
+The exception is the in-process simulated network, which is what you get when you run the task without `--network`: that deployment is ephemeral and no folder is written, unless you pass `--write-localhost-deployment`.
+
 You can customize the deployment folder name by providing an explicit deployment ID with `--deployment-id <id>`.
 
 This folder will contain all the deployment results, and a journal file which records every deployment action executed, enabling recovery from errors and resuming deployments.
@@ -132,7 +134,7 @@ $ npx hardhat ignition deployments
 chain-31337
 $ npx hardhat ignition status chain-31337
 
-[ chain-31337 ] successfully deployed 🚀
+Deployment chain-31337 (chainId: 31337) was successful
 
 Deployed Addresses
 
