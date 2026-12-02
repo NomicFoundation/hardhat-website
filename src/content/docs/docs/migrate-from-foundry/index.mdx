@@ -188,6 +188,8 @@ Port the compiler settings and project layout from `foundry.toml` so Hardhat fin
 
     <Run command="hardhat build" />
 
+    If the build fails with `HHE902` because a dependency under `lib/` (such as `forge-std`) is not installed, your project relies on `forge`-generated remappings: it has no `remappings.txt` checked in, which is the default after `forge init`. Follow [Migrating dependencies](#migrating-dependencies) first, then build again.
+
 For the full configuration reference, see [the configuration reference](/docs/reference/configuration#solidity-configuration).
 
 ## Migrating dependencies
@@ -222,7 +224,7 @@ Hardhat 3's Solidity testing is designed for compatibility with Foundry test sui
 
 1.  **Confirm your test layout is picked up**
 
-    By default, Hardhat treats every `.sol` file under `test/` as a test file, and any `.t.sol` file under `src/` (or your configured `sources` directory). A contract is treated as a test contract if it has at least one `test*` function, and `setUp()` runs before each test — the same conventions as Foundry. If your tests live somewhere else, override `paths.tests.solidity`:
+    By default, Hardhat treats every `.sol` file under `test/` as a test file, and any `.t.sol` file under `src/` (or your configured `sources` directory). A contract is treated as a test contract if it has at least one `test*` or `invariant*` function, and `setUp()` runs before each test — the same conventions as Foundry. If your tests live somewhere else, override `paths.tests.solidity`:
 
     ```ts
     // hardhat.config.ts

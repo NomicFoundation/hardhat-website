@@ -118,6 +118,6 @@ Either set `"type": "module"` in `package.json` so `.js` files are loaded as ESM
 
 ### `require() of ES module ...`
 
-A CommonJS file is trying to `require()` an ES module. The most common case is `require("hardhat")` from a `.cjs` file.
+A CommonJS file is trying to `require()` an ES module. The most common case is `require("hardhat")` from a `.cjs` file. On Node.js versions that allow `require()` of ES modules, `require("hardhat")` fails with `require() cannot be used on an ESM graph with top-level await` instead; the cause and the fix are the same.
 
 Convert the file that's calling `require()` to ESM, or load the ES module with a dynamic `await import()`. See [Using Hardhat from a CommonJS file](#using-hardhat-from-a-commonjs-file) for the pattern.
