@@ -42,12 +42,11 @@ The Hardhat Runtime Environment has the following properties:
 - `tasks`: The `TaskManager` used to run Hardhat Tasks.
 - `versions`: An object with the version of Hardhat and its key dependencies.
 
-You can also import each of them as named imports, like this:
+You can also import most of them as named imports, like this:
 
 ```ts
 import {
   config,
-  userConfig,
   artifacts,
   network,
   globalOptions,
@@ -55,6 +54,7 @@ import {
   interruptions,
   solidity,
   tasks,
-  versions,
 } from "hardhat";
 ```
+
+`userConfig` and `versions` aren't exported by name. To use them, import the HRE and read `hre.userConfig` or `hre.versions`.
