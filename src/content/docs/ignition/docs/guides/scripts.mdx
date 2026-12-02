@@ -1,6 +1,6 @@
 ---
 title: Deploying within Hardhat scripts
-description: How to to deploy with Hardhat Ignition using a Ledger wallet
+description: How to deploy with Hardhat Ignition from Hardhat scripts
 sidebar:
   label: Complex deployments with scripts
   order: 12
@@ -44,7 +44,6 @@ This script imports the `Apollo` module and deploys it using `connection.ignitio
 For this example, let's say we want to dynamically change the name of the `Rocket` contract according to some external data. We need to make an asynchronous call to an API to retrieve this data, and we also need to adjust our Ignition module to accept this data as a parameter. First, let's update our Ignition module:
 
 ```ts {4}
-import hre from "hardhat";
 import { buildModule } from "@nomicfoundation/hardhat-ignition/modules";
 
 export default buildModule("Apollo", (m) => {
@@ -95,6 +94,7 @@ You can read more about defining and using parameters in Ignition modules in the
 Lastly, let's add some conditional logic to our deployment script. Suppose we want to deploy the `Apollo` module only if the rocket name is not empty. We can achieve this by adding a simple `if` statement to our script:
 
 ```ts
+import hre from "hardhat";
 import ApolloModule from "../ignition/modules/Apollo.js";
 
 async function getRocketNameFromAPI() {
@@ -106,7 +106,8 @@ async function main() {
   const rocketName = await getRocketNameFromAPI();
 
   if (rocketName !== undefined) {
-    const { apollo } = await hre.ignition.deploy(ApolloModule, {
+    const connection = await hre.network.create();
+    const { apollo } = await connection.ignition.deploy(ApolloModule, {
       parameters: { Apollo: { rocketName } },
     });
 
