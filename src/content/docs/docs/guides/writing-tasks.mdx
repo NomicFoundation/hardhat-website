@@ -28,7 +28,7 @@ Now let's create a `tasks/accounts.ts` file with the task action, which contains
 
 ```ts
 // tasks/accounts.ts
-import { HardhatRuntimeEnvironment } from "hardhat/types/hre";
+import type { HardhatRuntimeEnvironment } from "hardhat/types/hre";
 
 interface AccountTaskArguments {
   // No argument in this case
@@ -57,7 +57,7 @@ Now you should be able to run it:
 
 <Run command="hardhat accounts" />
 
-We're using the `task` function to define our new task. Its first argument is the name of the task, which is what we use on the command line to run it. The second argument is the description, which appears when you run `hardhat help`.
+We're using the `task` function to define our new task. Its first argument is the name of the task, which is what we use on the command line to run it. The second argument is the description, which appears when you run `hardhat --help`.
 
 The `task` function returns a task builder object that lets you further configure the task. In this case, we use the `setAction` method to define the task's behavior by providing a function that lazy loads another module.
 
