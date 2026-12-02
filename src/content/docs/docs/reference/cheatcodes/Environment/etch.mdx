@@ -21,7 +21,7 @@ Sets the bytecode of an address `who` to `code`.
 bytes memory code = address(awesomeContract).code;
 address targetAddr = makeAddr("target");
 vm.etch(targetAddr, code);
-log_bytes(address(targetAddr).code); // 0x6080604052348015610010...
+emit log_bytes(address(targetAddr).code); // 0x6080604052348015610010...
 ```
 
 #### Using `vm.etch` for enabling custom precompiles

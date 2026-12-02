@@ -127,11 +127,11 @@ By default, filesystem access is disallowed and requires the `fsPermissions` set
 
 Append a line to a file, this will create the file if it does not exist yet
 
-This requires read access to the file / project root
+This requires write access to the file / project root
 
 ```js
 fsPermissions: {
-    readDirectory: ["./"],
+    dangerouslyWriteDirectory: ["./"],
 }
 ```
 
@@ -165,11 +165,11 @@ assertEq(vm.readFile(path), data);
 
 Remove a file
 
-This requires write access to file / project root:
+This requires write access to remove the file, and read access for `vm.exists`:
 
 ```js
 fsPermissions: {
-    dangerouslyWriteDirectory: ["./"],
+    dangerouslyReadWriteDirectory: ["./"],
 }
 ```
 
@@ -177,7 +177,7 @@ fsPermissions: {
 string memory path = "file.txt";
 vm.removeFile(path);
 
-assertFalse(vm.exists(validPath));
+assertFalse(vm.exists(path));
 ```
 
 Verify that a filesystem path is valid

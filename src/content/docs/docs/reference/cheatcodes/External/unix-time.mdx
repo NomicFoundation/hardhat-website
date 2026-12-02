@@ -21,5 +21,5 @@ Returns the time since unix epoch in milliseconds.
 uint start = vm.unixTime();
 vm.sleep(10_000); // Halts execution for 10 seconds
 uint end = vm.unixTime();
-assertEq(end - start, 10_000);
+assertGe(end - start, 10_000);
 ```
