@@ -19,13 +19,9 @@ bytecode) for a contract in the project given the path to the contract.
 The main use case for this cheatcode is as a shortcut to deploy stateless contracts to arbitrary addresses.
 
 The calldata parameter can either be in the form `ContractFile.sol` (if the filename and contract name are the same)
-, `ContractFile.sol:ContractName`, or the path to an artifact, relative to the root of your project.
+or `ContractFile.sol:ContractName`. A path to an artifact file is not accepted.
 
-:::note
-`getDeployedCode` requires read permission for the output directory, see [file cheatcodes](/docs/reference/cheatcodes/file/fs).
-
-To grant read access set `fsPermissions: { readDirectory: ["./out"] }` in your [Solidity tests configuration](https://hardhat.org/docs/reference/configuration#solidity-tests-configuration).
-:::
+`getDeployedCode` reads the artifacts of your project's build, so it doesn't need any filesystem permission.
 
 ### Examples
 
