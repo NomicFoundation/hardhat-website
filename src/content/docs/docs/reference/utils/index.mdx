@@ -2,7 +2,7 @@
 title: Hardhat utils reference
 description: Reference of the hhu command-line utilities that come with Hardhat
 sidebar:
-  label: Hardhat utils
+  label: Overview
 ---
 
 import Run from "@hh/Run.astro";
@@ -18,13 +18,15 @@ Every utility prints its result to the standard output, one value per line.
 
 These are all the utilities:
 
-- [`abi`](/docs/reference/utils/abi): Work with ABI signatures and data. Includes [`encode-args`](/docs/reference/utils/abi#abi-encode-args), [`encode-calldata`](/docs/reference/utils/abi#abi-encode-calldata), [`encode-type`](/docs/reference/utils/abi#abi-encode-type), [`sig`](/docs/reference/utils/abi#abi-sig), [`sig-event`](/docs/reference/utils/abi#abi-sig-event).
-- [`constants`](/docs/reference/utils/constants): Print commonly used Ethereum constants. Includes [`max-value`](/docs/reference/utils/constants#constants-max-value), [`min-value`](/docs/reference/utils/constants#constants-min-value), [`zero-address`](/docs/reference/utils/constants#constants-zero-address), [`zero-hash`](/docs/reference/utils/constants#constants-zero-hash).
-- [`convert`](/docs/reference/utils/convert): Convert values between common Ethereum representations. Includes [`format-units`](/docs/reference/utils/convert#convert-format-units), [`from-hex`](/docs/reference/utils/convert#convert-from-hex), [`from-wei`](/docs/reference/utils/convert#convert-from-wei), [`pad`](/docs/reference/utils/convert#convert-pad), [`parse-units`](/docs/reference/utils/convert#convert-parse-units), [`to-checksum-address`](/docs/reference/utils/convert#convert-to-checksum-address), [`to-hex`](/docs/reference/utils/convert#convert-to-hex), [`to-wei`](/docs/reference/utils/convert#convert-to-wei).
-- [`fetch`](/docs/reference/utils/fetch): Fetch on-chain data. Includes [`balance`](/docs/reference/utils/fetch#fetch-balance), [`block-number`](/docs/reference/utils/fetch#fetch-block-number), [`chain-id`](/docs/reference/utils/fetch#fetch-chain-id), [`code`](/docs/reference/utils/fetch#fetch-code), [`gas-price`](/docs/reference/utils/fetch#fetch-gas-price), [`nonce`](/docs/reference/utils/fetch#fetch-nonce), [`storage`](/docs/reference/utils/fetch#fetch-storage).
-- [`hash`](/docs/reference/utils/hash): Hash values. Includes [`keccak`](/docs/reference/utils/hash#hash-keccak).
-- [`rpc`](/docs/reference/utils/rpc): Send a JSON-RPC request.
-- [`tx`](/docs/reference/utils/tx): Work with transactions. Includes [`call`](/docs/reference/utils/tx#tx-call), [`estimate`](/docs/reference/utils/tx#tx-estimate).
+| Utilities                                      | Description                                            |
+| ---------------------------------------------- | ------------------------------------------------------ |
+| [`abi`](/docs/reference/utils/abi)             | Work with ABI signatures and data                      |
+| [`constants`](/docs/reference/utils/constants) | Print commonly used Ethereum constants                 |
+| [`convert`](/docs/reference/utils/convert)     | Convert values between common Ethereum representations |
+| [`fetch`](/docs/reference/utils/fetch)         | Fetch on-chain data                                    |
+| [`hash`](/docs/reference/utils/hash)           | Hash values                                            |
+| [`rpc`](/docs/reference/utils/rpc)             | Send a JSON-RPC request                                |
+| [`tx`](/docs/reference/utils/tx)               | Work with transactions                                 |
 
 ## Running `hhu` outside a project
 
@@ -49,6 +51,7 @@ Some utilities take values, like function arguments or JSON-RPC params. These ar
 - Integers can be decimal, like `1000`, or hex, like `0x3e8`.
 - Arrays, tuples, and objects are JSON, with addresses, hex, and strings quoted. Wrap them in single quotes, like `'[1,"0x..."]'`, so your shell keeps the inner quotes.
 - Negative numbers must come after `--`, so they aren't read as options: `hhu abi encode-type int256 -- -1`.
+- Blocks, like in `--block`, can be a number, a hash, or one of `latest`, `pending`, `earliest`, `safe`, and `finalized`.
 
 For example, this encodes an `address[]` and a `uint256`:
 

@@ -7,14 +7,16 @@ Utilities to fetch on-chain data. They connect to the network selected with `--n
 
 Without `--network`, they use the `default` [Network Config](/docs/reference/network-manager#calling-it-without-parameters). Unless you've changed it, that's a new simulated network on every run.
 
-The ones that read an account accept `--block` to pick the block whose state to use: a number, a hash, or one of `latest`, `pending`, `earliest`, `safe` and `finalized`. It defaults to `latest`.
-
 ## fetch balance
 
 Prints the balance of an address, in wei.
 
+```text
+hhu fetch balance <address> [--block <block>]
+```
+
 - `address`: The address to check.
-- `--block`: The block whose state to use.
+- `--block`: The [block](/docs/reference/utils#passing-values) whose state to use. Defaults to `latest`.
 
 ```console
 $ npx hhu fetch balance 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --network sepolia
@@ -25,6 +27,10 @@ $ npx hhu fetch balance 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --network sep
 
 Prints the latest block number.
 
+```text
+hhu fetch block-number
+```
+
 ```console
 $ npx hhu fetch block-number --network sepolia
 12203513
@@ -33,6 +39,10 @@ $ npx hhu fetch block-number --network sepolia
 ## fetch chain-id
 
 Prints the chain ID.
+
+```text
+hhu fetch chain-id
+```
 
 ```console
 $ npx hhu fetch chain-id --network sepolia
@@ -43,8 +53,12 @@ $ npx hhu fetch chain-id --network sepolia
 
 Prints the runtime bytecode of an address. It prints `0x` if there's no contract at that address.
 
+```text
+hhu fetch code <address> [--block <block>]
+```
+
 - `address`: The address to check.
-- `--block`: The block whose state to use.
+- `--block`: The [block](/docs/reference/utils#passing-values) whose state to use. Defaults to `latest`.
 
 ```console
 $ npx hhu fetch code 0x5FbDB2315678afecb367f032d93F642f64180aa3 --network sepolia
@@ -55,6 +69,10 @@ $ npx hhu fetch code 0x5FbDB2315678afecb367f032d93F642f64180aa3 --network sepoli
 
 Prints the gas price, in wei.
 
+```text
+hhu fetch gas-price
+```
+
 ```console
 $ npx hhu fetch gas-price --network sepolia
 21
@@ -64,8 +82,12 @@ $ npx hhu fetch gas-price --network sepolia
 
 Prints the nonce of an address.
 
+```text
+hhu fetch nonce <address> [--block <block>]
+```
+
 - `address`: The address to check.
-- `--block`: The block whose state to use.
+- `--block`: The [block](/docs/reference/utils#passing-values) whose state to use. Defaults to `latest`.
 
 ```console
 $ npx hhu fetch nonce 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --network sepolia
@@ -76,9 +98,13 @@ $ npx hhu fetch nonce 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --network sepol
 
 Prints the 32-byte value of a storage slot.
 
+```text
+hhu fetch storage <address> <slot> [--block <block>]
+```
+
 - `address`: The address to check.
 - `slot`: The storage slot, in decimal or hex.
-- `--block`: The block whose state to use.
+- `--block`: The [block](/docs/reference/utils#passing-values) whose state to use. Defaults to `latest`.
 
 ```console
 $ npx hhu fetch storage 0x5FbDB2315678afecb367f032d93F642f64180aa3 0 --network sepolia
