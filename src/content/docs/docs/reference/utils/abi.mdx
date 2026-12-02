@@ -9,6 +9,10 @@ Utilities to work with ABI signatures and data.
 
 ABI-encodes values for a signature, without its selector.
 
+```text
+hhu abi encode-args <signature> [values...]
+```
+
 - `signature`: The signature, like `"transfer(address,uint256)"` or `"(address,uint256)"`.
 - `values`: The values to encode, in order.
 
@@ -20,6 +24,10 @@ $ npx hhu abi encode-args "(address,uint256)" 0x5aAeb6053F3E94C9b9A09f33669435E7
 ## abi encode-calldata
 
 ABI-encodes a function call: its selector followed by its values.
+
+```text
+hhu abi encode-calldata <signature> [values...]
+```
 
 - `signature`: The function signature, like `"transfer(address,uint256)"`.
 - `values`: The values to encode, in order.
@@ -33,6 +41,10 @@ $ npx hhu abi encode-calldata "transfer(address,uint256)" 0x5aAeb6053F3E94C9b9A0
 
 ABI-encodes a single value of a given type.
 
+```text
+hhu abi encode-type <type> <value>
+```
+
 - `type`: The type, like `uint256`, `int128` or `address[]`.
 - `value`: The value to encode.
 
@@ -45,6 +57,10 @@ $ npx hhu abi encode-type uint256 0xff
 
 Prints the 4-byte selector of a function or error signature.
 
+```text
+hhu abi sig <signature>
+```
+
 - `signature`: The signature, like `"transfer(address,uint256)"`.
 
 ```console
@@ -55,6 +71,10 @@ $ npx hhu abi sig "transfer(address,uint256)"
 ## abi sig-event
 
 Prints the 32-byte topic of an event signature.
+
+```text
+hhu abi sig-event <signature>
+```
 
 - `signature`: The signature, like `"Transfer(address,address,uint256)"`.
 
