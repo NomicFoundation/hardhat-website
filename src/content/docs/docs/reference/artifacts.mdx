@@ -55,7 +55,7 @@ you'll get these new files:
           - artifacts.d.ts
           - Bar.json
   - cache
-    - test-artifacts/ Test artifacts
+    - test-artifacts/ Test artifacts, only if `splitTestsCompilation` is enabled
     - ...
 
 </FileTree>
@@ -196,4 +196,6 @@ Build Info Output files are JSON objects with the following properties:
 
 The artifacts of Solidity test files are not considered part of the public API of Hardhat, and we may change them without previous notice to improve compilation performance or development experience.
 
-They are stored in `cache/test-artifacts` and are untyped. No `artifacts.d.ts` are generated for them.
+By default, Solidity tests are compiled together with your contracts, and their artifacts are stored in `artifacts/` next to the contract artifacts, e.g. `artifacts/test/Foo.t.sol/FooTest.json`. If you enable [`splitTestsCompilation`](/docs/reference/configuration#solidity-configuration), they are stored in `cache/test-artifacts` instead.
+
+In both cases they are untyped. No `artifacts.d.ts` are generated for them.
