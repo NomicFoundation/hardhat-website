@@ -1,9 +1,9 @@
 ---
 title: convert
-description: Utilities to convert values between common Ethereum representations with hhu, the Hardhat utils
+description: Reference of the hhu convert utilities, which convert values between common Ethereum representations
 ---
 
-Utilities to convert values between common Ethereum representations.
+These utilities convert values between common Ethereum representations.
 
 ## convert format-units
 
@@ -38,14 +38,14 @@ $ npx hhu convert from-hex 0xff
 
 ## convert from-wei
 
-Converts an amount of wei to ether, gwei or wei.
+Converts an amount of wei to ether, gwei, or wei.
 
 ```text
 hhu convert from-wei <value> [unit]
 ```
 
 - `value`: The amount of wei to convert, in decimal or hex.
-- `unit`: The unit to convert to: `ether`, `gwei` or `wei`. Defaults to `ether`.
+- `unit`: The unit to convert to: `ether`, `gwei`, or `wei`. Defaults to `ether`.
 
 ```console
 $ npx hhu convert from-wei 1500000000 gwei
@@ -118,14 +118,14 @@ $ npx hhu convert to-hex 255
 
 ## convert to-wei
 
-Converts an amount of ether, gwei or wei to wei.
+Converts an amount of ether, gwei, or wei to wei.
 
 ```text
 hhu convert to-wei <value> [unit]
 ```
 
 - `value`: The amount to convert, like `1.5`.
-- `unit`: The unit of the amount: `ether`, `gwei` or `wei`. Defaults to `ether`.
+- `unit`: The unit of the amount: `ether`, `gwei`, or `wei`. Defaults to `ether`.
 
 ```console
 $ npx hhu convert to-wei 1.5

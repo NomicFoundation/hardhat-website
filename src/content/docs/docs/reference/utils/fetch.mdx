@@ -1,9 +1,9 @@
 ---
 title: fetch
-description: Utilities to fetch on-chain data with hhu, the Hardhat utils
+description: Reference of the hhu fetch utilities, which read on-chain data like balances, nonces, and storage
 ---
 
-Utilities to fetch on-chain data. They connect to the network selected with `--network`.
+These utilities fetch on-chain data. They connect to the network selected with `--network`.
 
 Without `--network`, they use the `default` [Network Config](/docs/reference/network-manager#calling-it-without-parameters). Unless you've changed it, that's a new simulated network on every run.
 
@@ -16,7 +16,7 @@ hhu fetch balance <address> [--block <block>]
 ```
 
 - `address`: The address to check.
-- `--block`: The [block](/docs/reference/utils#passing-values) whose state to use. Defaults to `latest`.
+- `--block`: The [block](/docs/reference/utils#passing-values) to read the state from. Defaults to `latest`.
 
 ```console
 $ npx hhu fetch balance 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --network sepolia
@@ -58,7 +58,7 @@ hhu fetch code <address> [--block <block>]
 ```
 
 - `address`: The address to check.
-- `--block`: The [block](/docs/reference/utils#passing-values) whose state to use. Defaults to `latest`.
+- `--block`: The [block](/docs/reference/utils#passing-values) to read the state from. Defaults to `latest`.
 
 ```console
 $ npx hhu fetch code 0x5FbDB2315678afecb367f032d93F642f64180aa3 --network sepolia
@@ -87,7 +87,7 @@ hhu fetch nonce <address> [--block <block>]
 ```
 
 - `address`: The address to check.
-- `--block`: The [block](/docs/reference/utils#passing-values) whose state to use. Defaults to `latest`.
+- `--block`: The [block](/docs/reference/utils#passing-values) to read the state from. Defaults to `latest`.
 
 ```console
 $ npx hhu fetch nonce 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --network sepolia
@@ -104,7 +104,7 @@ hhu fetch storage <address> <slot> [--block <block>]
 
 - `address`: The address to check.
 - `slot`: The storage slot, in decimal or hex.
-- `--block`: The [block](/docs/reference/utils#passing-values) whose state to use. Defaults to `latest`.
+- `--block`: The [block](/docs/reference/utils#passing-values) to read the state from. Defaults to `latest`.
 
 ```console
 $ npx hhu fetch storage 0x5FbDB2315678afecb367f032d93F642f64180aa3 0 --network sepolia
