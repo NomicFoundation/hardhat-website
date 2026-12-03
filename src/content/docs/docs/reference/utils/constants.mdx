@@ -1,0 +1,62 @@
+---
+title: constants
+description: Reference of the hhu constants utilities, which print commonly used Ethereum constants
+---
+
+These utilities print commonly used Ethereum constants.
+
+## constants max-value
+
+Prints the maximum value of an integer type.
+
+```text
+hhu constants max-value [type]
+```
+
+- `type`: The integer type, like `uint256` or `int128`. Defaults to `uint256`.
+
+```console
+$ npx hhu constants max-value uint8
+255
+```
+
+## constants min-value
+
+Prints the minimum value of an integer type.
+
+```text
+hhu constants min-value [type]
+```
+
+- `type`: The integer type, like `uint256` or `int128`. Defaults to `uint256`.
+
+```console
+$ npx hhu constants min-value int8
+-128
+```
+
+## constants zero-address
+
+Prints the zero address.
+
+```text
+hhu constants zero-address
+```
+
+```console
+$ npx hhu constants zero-address
+0x0000000000000000000000000000000000000000
+```
+
+## constants zero-hash
+
+Prints the zero hash.
+
+```text
+hhu constants zero-hash
+```
+
+```console
+$ npx hhu constants zero-hash
+0x0000000000000000000000000000000000000000000000000000000000000000
+```

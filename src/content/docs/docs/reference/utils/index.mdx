@@ -1,0 +1,61 @@
+---
+title: Hardhat utils reference
+description: Reference of the hhu command-line utilities that come with Hardhat
+sidebar:
+  label: Overview
+---
+
+import Run from "@hh/Run.astro";
+import RunRemote from "@hh/RunRemote.astro";
+
+Hardhat comes with a set of small command-line utilities for common Ethereum tasks, like encoding ABI data, hashing, converting units, and fetching on-chain data.
+
+| Utilities                                      | Description                                              |
+| ---------------------------------------------- | -------------------------------------------------------- |
+| [`abi`](/docs/reference/utils/abi)             | ABI-encode values and compute selectors and event topics |
+| [`constants`](/docs/reference/utils/constants) | Print commonly used Ethereum constants                   |
+| [`convert`](/docs/reference/utils/convert)     | Convert values between common Ethereum representations   |
+| [`fetch`](/docs/reference/utils/fetch)         | Fetch on-chain data                                      |
+| [`hash`](/docs/reference/utils/hash)           | Compute hashes                                           |
+| [`rpc`](/docs/reference/utils/rpc)             | Send a JSON-RPC request                                  |
+| [`tx`](/docs/reference/utils/tx)               | Simulate a transaction without sending it                |
+
+You can run them with the `hhu` binary or the `utils` task. Both work the same way:
+
+<Run command={["hhu convert to-wei 1.5", "hardhat utils convert to-wei 1.5"]} />
+
+Every utility prints its result to the standard output, one value per line.
+
+## Running `hhu` outside a project
+
+`hhu` also works outside a Hardhat project, except for the `fetch`, `rpc`, and `tx` utilities, which use `--network` to connect to one of the project's networks. The `utils` task always needs a project.
+
+Outside a project, tell your package manager to run `hhu` from the `hardhat` package:
+
+<RunRemote command="--package hardhat hhu convert to-wei 1.5" />
+
+## Global Options
+
+The `utils` task accepts all of Hardhat's [Global Options](/docs/explanations/global-options). The `hhu` binary only accepts `--network`, `--help`, `--show-stack-traces`, and `--version`.
+
+To list all the utilities, run `hhu` without arguments. To see a utility's help, add `--help`:
+
+<Run command="hhu convert pad --help" />
+
+## Passing values
+
+Utilities that take values, like function arguments or JSON-RPC params, follow these rules:
+
+- Integers can be decimal, like `1000`, or hex, like `0x3e8`.
+- Arrays, tuples, and objects are JSON, with addresses, hex, and strings quoted. Wrap them in single quotes, like `'[1,"0x..."]'`, so your shell keeps the inner quotes.
+- Negative numbers must come after `--`, so they aren't read as options: `hhu abi encode-type int256 -- -1`.
+- Blocks, like in `--block`, can be a number, a hash, or one of `latest`, `pending`, `earliest`, `safe`, or `finalized`.
+
+For example, this encodes an `address[]` and a `uint256`:
+
+```console
+$ npx hhu abi encode-args "(address[],uint256)" '["0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"]' 1000
+0x000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000003e800000000000000000000000000000000000000000000000000000000000000010000000000000000000000005aaeb6053f3e94c9b9a09f33669435e7ef1beaed
+```
+
+Addresses can be all lowercase, all uppercase, or EIP-55 checksummed. A mixed-case address with a wrong checksum is rejected, except by `convert to-checksum-address`, which fixes it.
