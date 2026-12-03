@@ -15,13 +15,14 @@ If you prefer to use **Ethers** instead of **Viem**, check out the [Ethers.js gu
 
 ## The Ignition object
 
-Requiring Hardhat Ignition within your Hardhat config will automatically add an `ignition` object to the Hardhat Runtime Environment.
+Adding the Hardhat Ignition plugin to your Hardhat config adds an `ignition` object to every network connection.
 
 The `ignition` object exposes a `deploy` method, that takes an Ignition Module as the first argument.
 
 ```js
 // We define a module in the test file here, but you can also `import` it.
 import { network } from "hardhat";
+import { buildModule } from "@nomicfoundation/hardhat-ignition/modules";
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
@@ -38,7 +39,7 @@ it("should set the start count to 0 by default", async function () {
   const { ignition } = await network.create();
   const { counter } = await ignition.deploy(CounterModule);
 
-  assert.equal(await counter.read.count(), 0);
+  assert.equal(await counter.read.count(), 0n);
 });
 ```
 
@@ -64,7 +65,7 @@ it("should allow setting the start count for new counters", async function () {
     },
   });
 
-  assert.equal(await counter.read.count(), 42);
+  assert.equal(await counter.read.count(), 42n);
 });
 ```
 
@@ -78,18 +79,18 @@ import { network } from "hardhat";
 import assert from "node:assert/strict";
 import { it } from "node:test";
 
+const { ignition, networkHelpers } = await network.create();
+
 async function deployCounterModuleFixture() {
-  const { ignition } = await network.create();
   return ignition.deploy(CounterModule);
 }
 
 it("should set the start count to 0 by default", async function () {
-  const { networkHelpers } = await network.create();
   const { counter } = await networkHelpers.loadFixture(
     deployCounterModuleFixture,
   );
 
-  assert.equal(await counter.read.count(), 0);
+  assert.equal(await counter.read.count(), 0n);
 });
 ```
 
