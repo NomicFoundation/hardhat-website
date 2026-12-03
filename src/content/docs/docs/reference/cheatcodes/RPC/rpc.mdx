@@ -79,6 +79,6 @@ Make an RPC call to `eth_getBalance`
 
 ```solidity
 // balance at block <https://etherscan.io/block/18332681>
-bytes memory result = vm.rpc("eth_getBalance", "[\"0x8D97689C9818892B700e27F316cc3E41e17fBeb9\", \"0x117BC09\"]")
+bytes memory result = vm.rpc("eth_getBalance", "[\"0x8D97689C9818892B700e27F316cc3E41e17fBeb9\", \"0x117BC09\"]");
 assertEq(hex"10b7c11bcb51e6", result);
 ```

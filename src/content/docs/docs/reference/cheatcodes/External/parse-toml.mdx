@@ -234,7 +234,7 @@ string memory root = vm.projectRoot();
 string memory path = string.concat(root, "/src/test/fixtures/config.toml");
 string memory toml = vm.readFile(path);
 bytes memory data = toml.parseRaw(".");
-Config memory config = abi.decode(data, (Config))
+Config memory config = abi.decode(data, (Config));
 ```
 
 ### Troubleshooting

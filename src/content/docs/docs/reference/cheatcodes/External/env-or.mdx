@@ -106,7 +106,7 @@ or
 ```solidity
 address owner;
 
-function setUp() {
+function setUp() public {
   owner = vm.envOr("OWNER", address(this));
 }
 ```
