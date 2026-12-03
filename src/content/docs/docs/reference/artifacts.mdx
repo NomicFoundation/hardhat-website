@@ -178,6 +178,8 @@ Build Info files are JSON objects with the following properties:
 
 - `solcLongVersion`: The long version as provided in the repository of [`solc` official binaries](https://docs.soliditylang.org/en/latest/installing-solidity.html#static-binaries), which includes more information about it (e.g. `"0.8.28+commit.7893614a"`).
 
+- `compilerType`: Optional. The type of compiler used for this build (e.g. `"solc"`). If absent, `solc` was used.
+
 - `userSourceNameMap`: A map from `userSourceName` to `inputSourceName` that includes the files for which this build was created, and whose artifacts were emitted as a result. We also call these files the "root files" or "entrypoints" of the build job.
 
 - `input`: The [input JSON](https://docs.soliditylang.org/en/latest/using-the-compiler.html#input-description) provided to `solc`.
