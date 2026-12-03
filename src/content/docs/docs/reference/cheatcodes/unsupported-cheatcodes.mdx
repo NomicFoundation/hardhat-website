@@ -15,6 +15,11 @@ The following Solidity test cheatcodes are currently not supported in Hardhat:
 - `signAndAttachDelegation`
 - `signDelegation`
 
+### EIP-712 cheatcodes
+
+- `eip712HashStruct(string bindingsPath, string typeName, bytes abiEncodedData)`
+- `eip712HashType(string bindingsPath, string typeName)`
+
 ### Foundry version cheatcodes
 
 - `foundryVersionAtLeast`
@@ -33,7 +38,6 @@ The following Solidity test cheatcodes are currently not supported in Hardhat:
 
 - `attachBlob`
 - `broadcast`
-- `broadcastRawTransaction`
 - `deployCode`
 - `getArtifactPathByCode`
 - `getArtifactPathByDeployedCode`

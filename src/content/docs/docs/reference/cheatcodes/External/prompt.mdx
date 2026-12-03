@@ -34,14 +34,6 @@ handling timeouts, since scripts might otherwise hang or revert. This cheatcode
 reverts when running in a non-interactive shell.
 :::
 
-### Configuration
-
-In order to prevent unwanted hangups, `vm.prompt` has a timeout configuration.
-
-In your [Solidity tests configuration](https://hardhat.org/docs/reference/configuration#solidity-tests-configuration), you can set it using `promptTimeout = 120`.
-
-Default value is `120` and values are in seconds.
-
 ### Best practices
 
 #### Testing scripts that use `vm.prompt`
