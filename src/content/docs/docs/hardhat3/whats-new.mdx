@@ -23,7 +23,7 @@ Learn more in [our multichain support explanation](/docs/explanations/multichain
 
 ### ESM-first
 
-Hardhat 3 embraces modern JavaScript by using [ECMAScript Modules (ESM)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) by default. Configuration files must now use ESM, although CommonJS (CJS) modules are still supported in scripts and tests.
+Hardhat 3 embraces modern JavaScript by using [ECMAScript Modules (ESM)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) by default. Configuration files must now use ESM. CommonJS (CJS) scripts still run, but they can't `require("hardhat")`: they have to load it with a dynamic `import("hardhat")`.
 
 ### Network manager
 

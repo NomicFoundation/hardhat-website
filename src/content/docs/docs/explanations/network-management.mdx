@@ -74,7 +74,7 @@ const networkConnection = await network.create();
 
 By default, it creates a `NetworkConnection` using the Network Config called `default`, which is always present. You can choose a different fallback Network Config name by using the `network` [Global Option](/docs/explanations/global-options), like this:
 
-<Run command="hardhat --network mainnet" />
+<Run command="hardhat run scripts/my-script.ts --network mainnet" />
 
 Every time you call `network.create()` a new independent `NetworkConnection` object is created:
 
