@@ -47,3 +47,19 @@ The following Solidity test cheatcodes are currently not supported in Hardhat:
 - `getDeployments`
 - `startBroadcast`
 - `stopBroadcast`
+
+## Cheatcodes that aren't available yet
+
+A test that calls one of the cheatcodes above fails with an error like this:
+
+```text
+Error: Cheatcode 'getFoundryVersion()' is not supported by Hardhat.
+```
+
+Recent versions of `forge-std` also declare cheatcodes that Hardhat doesn't implement yet. They compile, because they're part of the `Vm` interface, but a test that calls one of them fails with a different error:
+
+```text
+Error: Cheatcode 'getChainId()' is not yet available in this version of Hardhat.
+```
+
+Some examples with `forge-std` v1.17.0 are `getChainId`, `vm.bound`, `fromRlp`, `toRlp`, `getEvmVersion`, `sign(bytes32)`, the `mockCall` overload with an `injectCode` flag, and the `parseJson*` and `parseToml*` overloads that take a default value. Helpers that `forge-std` implements in Solidity, such as `bound` from `StdUtils`, aren't affected.
