@@ -31,7 +31,7 @@ Mark a new contract as persistent
 
 ```solidity
 contract SimpleStorageContract {
-  string public value;
+  uint256 public value;
 
   function set(uint256 _value) public {
     value = _value;
@@ -40,17 +40,17 @@ contract SimpleStorageContract {
 
 function testMarkPersistent() public {
   // by default the `sender` and the contract itself are persistent
-  assert(cheats.isPersistent(msg.sender));
-  assert(cheats.isPersistent(address(this)));
+  assert(vm.isPersistent(msg.sender));
+  assert(vm.isPersistent(address(this)));
 
   // select a specific fork
-  cheats.selectFork(mainnetFork);
+  vm.selectFork(mainnetFork);
 
   // create a new contract that's stored in the `mainnetFork` storage
   SimpleStorageContract simple = new SimpleStorageContract();
 
   // `simple` is not marked as persistent
-  assert(!cheats.isPersistent(address(simple)));
+  assert(!vm.isPersistent(address(simple)));
 
   // contract can be used
   uint256 expectedValue = 99;
@@ -58,13 +58,13 @@ function testMarkPersistent() public {
   assertEq(simple.value(), expectedValue);
 
   // mark as persistent
-  cheats.makePersistent(address(simple));
+  vm.makePersistent(address(simple));
 
   // select a different fork
-  cheats.selectFork(optimismFork);
+  vm.selectFork(optimismFork);
 
   // ensure contract is still persistent
-  assert(cheats.isPersistent(address(simple)));
+  assert(vm.isPersistent(address(simple)));
 
   // value is set as expected
   assertEq(simple.value(), expectedValue);

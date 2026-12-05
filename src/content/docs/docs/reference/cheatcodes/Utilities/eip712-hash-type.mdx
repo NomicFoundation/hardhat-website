@@ -23,10 +23,10 @@ The argument can be a registered struct name (e.g. `"Mail"`) or a full EIP-712 t
 
 ```solidity
 // Look up by registered name
-bytes32 hash = cheats.eip712HashType("Mail");
+bytes32 hash = vm.eip712HashType("Mail");
 
 // Or pass a full type definition directly
-bytes32 hash2 = cheats.eip712HashType(
+bytes32 hash2 = vm.eip712HashType(
     "Mail(Person from,Person to,string contents)Person(address wallet,string name)"
 );
 

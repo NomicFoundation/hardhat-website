@@ -37,7 +37,7 @@ With environment variable `BOOL_VALUE=true`,
 ```solidity
 string memory key = "BOOL_VALUE";
 bool expected = true;
-bool output = cheats.envBool(key);
+bool output = vm.envBool(key);
 assert(output == expected);
 ```
 
@@ -49,6 +49,6 @@ With environment variable `BOOL_VALUES=true,false,True,False`,
 string memory key = "BOOL_VALUES";
 string memory delimiter = ",";
 bool[4] memory expected = [true, false, true, false];
-bool[] memory output = cheats.envBool(key, delimiter);
+bool[] memory output = vm.envBool(key, delimiter);
 assert(keccak256(abi.encodePacked((output))) == keccak256(abi.encodePacked((expected))));
 ```

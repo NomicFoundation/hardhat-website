@@ -37,7 +37,7 @@ With environment variable `INT_VALUE=-578960446186580977117854925043439539266349
 ```solidity
 string memory key = "INT_VALUE";
 int256 expected = type(int256).min;
-int256 output = cheats.envInt(key);
+int256 output = vm.envInt(key);
 assert(output == expected);
 ```
 
@@ -49,6 +49,6 @@ With environment variable `INT_VALUES=-0x800000000000000000000000000000000000000
 string memory key = "INT_VALUES";
 string memory delimiter = ",";
 int256[2] memory expected = [type(int256).min, type(int256).max];
-int256[] memory output = cheats.envInt(key, delimiter);
+int256[] memory output = vm.envInt(key, delimiter);
 assert(keccak256(abi.encodePacked((output))) == keccak256(abi.encodePacked((expected))));
 ```

@@ -22,7 +22,7 @@ Revoke a persistent status of a contract
 
 ```solidity
 contract SimpleStorageContract {
-  string public value;
+  uint256 public value;
 
   function set(uint256 _value) public {
     value = _value;
@@ -31,25 +31,25 @@ contract SimpleStorageContract {
 
 function testRevokePersistent() public {
   // select a specific fork
-  cheats.selectFork(mainnetFork);
+  vm.selectFork(mainnetFork);
 
   // create a new contract that's stored in the `mainnetFork` storage
   SimpleStorageContract simple = new SimpleStorageContract();
 
   // `simple` is not marked as persistent
-  assert(!cheats.isPersistent(address(simple)));
+  assert(!vm.isPersistent(address(simple)));
 
   // make it persistent
-  cheats.makePersistent(address(simple));
+  vm.makePersistent(address(simple));
 
   // ensure it is persistent
-  assert(cheats.isPersistent(address(simple)));
+  assert(vm.isPersistent(address(simple)));
 
   // revoke it
-  cheats.revokePersistent(address(simple));
+  vm.revokePersistent(address(simple));
 
   // contract no longer persistent
-  assert(!cheats.isPersistent(address(simple)));
+  assert(!vm.isPersistent(address(simple)));
 }
 ```
 
