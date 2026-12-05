@@ -68,6 +68,12 @@ export default defineConfig({
 });
 ```
 
+:::note
+
+These settings apply to the `default` Build Profile. The `production` profile, which Hardhat Ignition uses to deploy, doesn't copy them. See [Using a `solidity` config without defining Build Profiles](/docs/guides/writing-contracts/build-profiles#using-a-solidity-config-without-defining-build-profiles).
+
+:::
+
 ### Other settings
 
 The `settings` property accepts the same options supported by the chosen compiler version. For the full details, see the [Solidity compiler documentation](https://docs.soliditylang.org/en/latest/).

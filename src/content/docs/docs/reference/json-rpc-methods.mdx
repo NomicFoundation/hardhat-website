@@ -19,6 +19,8 @@ Arguments:
   - disableMemory: optional boolean, default value is false
   - disableStack: optional boolean, default value is false
   - disableStorage: optional boolean, default value is false
+  - tracer: optional string, the name of a built-in tracer to use instead of the default step-by-step tracer: `callTracer`, `flatCallTracer`, `prestateTracer`, `4byteTracer`, `muxTracer`, `noopTracer` or `stateGasTracer`. JavaScript tracers aren't supported.
+  - tracerConfig: optional object, passed to the selected tracer. See [Geth's built-in tracers documentation](https://geth.ethereum.org/docs/developers/evm-tracing/built-in-tracers) for the options of each tracer.
 
 Example without traceConfig:
 
@@ -83,6 +85,15 @@ const trace = await connection.provider.request({
       disableStorage: true,
     },
   ],
+});
+```
+
+`debug_traceTransaction` accepts the same `tracer` and `tracerConfig` options as `debug_traceCall`. For example, to get the call tree of a transaction:
+
+```ts
+const callTrace = await connection.provider.request({
+  method: "debug_traceTransaction",
+  params: ["0x123...", { tracer: "callTracer" }],
 });
 ```
 

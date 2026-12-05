@@ -47,6 +47,36 @@ Hardhat 3 always defines two Build Profiles:
 
 If you define your Solidity config without explicitly defining Build Profiles, you're actually configuring the `default` profile. This means the configuration shown in the [previous guide](/docs/guides/writing-contracts/configuring-the-compiler) applies to the `default` profile.
 
+The `production` profile is then generated from `default`, but it only copies the compiler versions, not their `settings`. It enables the optimizer with 200 runs and uses the compiler's default EVM version. Settings like `evmVersion`, `viaIR` or the optimizer `runs` that you set for `default` don't apply to `production`, which is what Hardhat Ignition uses to deploy. If you need them in your deployments, define the `production` profile yourself:
+
+```ts
+// hardhat.config.ts
+import { defineConfig } from "hardhat/config";
+
+export default defineConfig({
+  solidity: {
+    profiles: {
+      default: {
+        version: "0.8.28",
+        settings: {
+          evmVersion: "shanghai",
+        },
+      },
+      production: {
+        version: "0.8.28",
+        settings: {
+          evmVersion: "shanghai",
+          optimizer: {
+            enabled: true,
+            runs: 200,
+          },
+        },
+      },
+    },
+  },
+});
+```
+
 ## Choosing a Build Profile
 
 You can use the `--build-profile` argument to choose which Build Profile to use when running Hardhat.
