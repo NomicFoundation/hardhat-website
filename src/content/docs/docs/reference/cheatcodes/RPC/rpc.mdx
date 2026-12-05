@@ -35,7 +35,7 @@ Provides cheatcodes to access all RPC endpoints configured in the `forking.rpcEn
 The following `rpcEndpoints` in [Solidity tests configuration](/docs/reference/configuration#solidity-tests-configuration) registers two RPC aliases:
 
 - `optimism` references the URL directly
-- `mainnet` references the `RPC_MAINNET` configuration variable that is expected to contain the actual URL
+- `mainnet` references the `MAINNET_URL` configuration variable that is expected to contain the actual URL
 
 For more details on how to use configuration variables, see [Configuration Variables](/docs/explanations/configuration-variables).
 
@@ -55,24 +55,19 @@ string memory url = vm.rpcUrl("optimism");
 assertEq(url, "https://optimism.alchemyapi.io/v2/...");
 ```
 
-If a ENV var is missing, `rpcUrl()` will revert:
+If the `MAINNET_URL` configuration variable isn't set, Hardhat stops before running any test, with `HHE7: Configuration Variable "MAINNET_URL" not found`.
 
-```solidity
-vm.expectRevert("Failed to resolve env var `${RPC_MAINNET}` in `RPC_MAINNET`: environment variable not found");
-string memory url = vm.rpcUrl("mainnet");
-```
-
-Retrieve all available alias -> URL pairs
+Retrieve all available alias -> URL pairs, sorted by alias
 
 ```solidity
 string[2][] memory allUrls = vm.rpcUrls();
 assertEq(allUrls.length, 2);
 
-string[2] memory val = allUrls[0];
-assertEq(val[0], "optimism");
-
-string[2] memory env = allUrls[1];
+string[2] memory env = allUrls[0];
 assertEq(env[0], "mainnet");
+
+string[2] memory val = allUrls[1];
+assertEq(val[0], "optimism");
 ```
 
 Make an RPC call to `eth_getBalance`

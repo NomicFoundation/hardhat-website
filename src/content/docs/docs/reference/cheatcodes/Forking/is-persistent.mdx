@@ -21,8 +21,8 @@ Check default status of `msg.sender` and the current test account
 
 ```solidity
 // By default the `sender` and the test contract itself are persistent
-assert(cheats.isPersistent(msg.sender));
-assert(cheats.isPersistent(address(this)));
+assert(vm.isPersistent(msg.sender));
+assert(vm.isPersistent(address(this)));
 ```
 
 ### SEE ALSO

@@ -32,12 +32,12 @@ vm.assertEq(stringNumber, "420");
 
 ```solidity
 bytes memory testBytes = hex"7109709ECfa91a80626fF3989D68f67F5b1DD12D";
-string memory stringBytes = cheats.toString(testBytes);
+string memory stringBytes = vm.toString(testBytes);
 assertEq("0x7109709ecfa91a80626ff3989d68f67f5b1dd12d", stringBytes);
 ```
 
 ```solidity
 address testAddress =  0x7109709ECfa91a80626fF3989D68f67F5b1DD12D;
-string memory stringAddress = cheats.toString(testAddress);
+string memory stringAddress = vm.toString(testAddress);
 assertEq("0x7109709ECfa91a80626fF3989D68f67F5b1DD12D", stringAddress);
 ```

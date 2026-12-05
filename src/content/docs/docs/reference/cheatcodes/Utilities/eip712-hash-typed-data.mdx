@@ -28,10 +28,10 @@ string memory json = '{'
         '"Person":[{"name":"wallet","type":"address"},{"name":"name","type":"string"}]'
     '},'
     '"primaryType":"Mail",'
-    '"message":{"from":{"wallet":"0xA","name":"Alice"},"to":{"wallet":"0xB","name":"Bob"},"contents":"hello"}'
+    '"message":{"from":{"wallet":"0xCD2a3d9F938E13CD947Ec05AbC7FE734Df8DD826","name":"Alice"},"to":{"wallet":"0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB","name":"Bob"},"contents":"hello"}'
 '}';
 
-bytes32 digest = cheats.eip712HashTypedData(json);
+bytes32 digest = vm.eip712HashTypedData(json);
 ```
 
 ### SEE ALSO

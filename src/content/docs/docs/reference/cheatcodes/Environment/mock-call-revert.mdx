@@ -104,6 +104,6 @@ function testMockCallRevertWithValue() public {
   );
   assertEq(example.pay{ value: 1 }(2), 2);
   vm.expectRevert("ERROR_MESSAGE");
-  assertEq(example.pay{ value: 10 }(1), 99);
+  example.pay{ value: 10 }(1);
 }
 ```
