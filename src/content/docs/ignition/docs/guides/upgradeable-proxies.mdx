@@ -25,10 +25,14 @@ First, inside our `contracts` directory, we'll create a file called `Demo.sol`:
 
 ```solidity
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.9;
+pragma solidity ^0.8.20;
+
+import { Initializable } from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
 
 // A contrived example of a contract that can be upgraded
-contract Demo {
+contract Demo is Initializable {
+  function initialize() public initializer {}
+
   function version() public pure returns (string memory) {
     return "1.0.0";
   }
@@ -36,6 +40,8 @@ contract Demo {
 ```
 
 This is the contract that we'll be upgrading. It's a simple contract that returns a version string.
+
+It also inherits from OpenZeppelin's `Initializable` and has an `initialize` function. A proxy can't run its implementation's constructor, so upgradeable contracts set themselves up in an initializer instead, and the proxy calls it when it's deployed. OpenZeppelin's proxies require that call: deploying one with empty initialization data reverts with `ERC1967ProxyUninitialized()`. Our `initialize` function has nothing to set up, but the proxy still needs a call to make.
 
 Let's go ahead and create our upgraded version of this contract in a new file called `DemoV2.sol`:
 
@@ -91,10 +97,12 @@ const proxyModule = buildModule("ProxyModule", (m) => {
 
   const demo = m.contract("Demo");
 
+  const encodedInitializeCall = m.encodeFunctionCall(demo, "initialize", []);
+
   const proxy = m.contract("TransparentUpgradeableProxy", [
     demo,
     proxyAdminOwner,
-    "0x",
+    encodedInitializeCall,
   ]);
 
   const proxyAdminAddress = m.readEventArgument(
@@ -115,7 +123,9 @@ First, we're getting our account that will own the ProxyAdmin contract. This acc
 
 Next, we deploy our `Demo` contract. This will be the contract that we'll upgrade.
 
-Then we deploy our `TransparentUpgradeableProxy` contract. This contract will be deployed with the `Demo` contract as its implementation, and the `proxyAdminOwner` account as its owner. The third argument is the initialization code, which we'll leave blank for now by setting to an empty hex string (`"0x"`).
+Then we encode a call to the `initialize` function of our `Demo` contract, using the `m.encodeFunctionCall(...)` method.
+
+After that, we deploy our `TransparentUpgradeableProxy` contract. This contract will be deployed with the `Demo` contract as its implementation, and the `proxyAdminOwner` account as its owner. The third argument is the initialization data: the proxy calls `initialize` on our `Demo` contract with it when it's deployed.
 
 When we deploy the proxy, it will automatically create a new `ProxyAdmin` contract within its constructor. We'll need to get the address of this contract so that we can interact with it later. To do this, we'll use the `m.readEventArgument(...)` method to read the `newAdmin` argument from the `AdminChanged` event that is emitted when the proxy is deployed.
 
