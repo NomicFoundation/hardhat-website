@@ -198,9 +198,11 @@ If your JSON object has `hex numbers`, they will be encoded as bytes. The way to
    1. Define the `struct` in Solidity. Make sure to follow the alphabetical order -- it's hard to debug
    2. Use the `parseRaw()` helper function to return abi-encoded `bytes` and then decode them to your struct
 
+This example reads a transaction log in the format that Foundry's `forge script --broadcast` writes. Hardhat doesn't produce these files, so the fixture has to come from elsewhere.
+
 ```solidity
 string memory root = vm.projectRoot();
-string memory path = string.concat(root, "/src/test/fixtures/broadcast.log.json");
+string memory path = string.concat(root, "/test/fixtures/broadcast.log.json");
 string memory json = vm.readFile(path);
 bytes memory transactionDetails = json.parseRaw(".transactions[0].tx");
 RawTx1559Detail memory rawTxDetail = abi.decode(transactionDetails, (RawTx1559Detail));
