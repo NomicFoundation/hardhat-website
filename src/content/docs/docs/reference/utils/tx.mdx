@@ -1,6 +1,6 @@
 ---
 title: tx
-description: Reference of the hhu tx utilities, which simulate transactions without sending them
+description: Reference of the hat tx utilities, which simulate transactions without sending them
 ---
 
 These utilities simulate a transaction without sending it. They connect to the network selected with `--network`.
@@ -12,7 +12,7 @@ Without `--network`, they use the `default` [Network Config](/docs/reference/net
 Calls a contract without sending a transaction and prints what it returns.
 
 ```text
-hhu tx call <to> [signature] [args...] [--data <hex>] [--from <address>] [--value <wei>] [--block <block>]
+hat tx call <to> [signature] [args...] [--data <hex>] [--from <address>] [--value <wei>] [--block <block>]
 ```
 
 - `to`: The recipient's address.
@@ -26,7 +26,7 @@ hhu tx call <to> [signature] [args...] [--data <hex>] [--from <address>] [--valu
 To decode the result, add the return types to the signature, like `"balanceOf(address)(uint256)"`. `tx call` then prints one value per line. Addresses are checksummed, and arrays and tuples are printed as JSON. Without return types, it prints the raw return data as hex.
 
 ```console
-$ npx hhu tx call 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 "balanceOf(address)(uint256)" 0x1a9C8182C09F50C8318d769245beA52c32BE35BC --network mainnet
+$ npx hat tx call 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 "balanceOf(address)(uint256)" 0x1a9C8182C09F50C8318d769245beA52c32BE35BC --network mainnet
 262247996305835021033106178
 ```
 
@@ -35,7 +35,7 @@ $ npx hhu tx call 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 "balanceOf(address)
 Estimates the gas that a transaction would use and prints it in decimal.
 
 ```text
-hhu tx estimate <to> [signature] [args...] [--data <hex>] [--from <address>] [--value <wei>] [--block <block>]
+hat tx estimate <to> [signature] [args...] [--data <hex>] [--from <address>] [--value <wei>] [--block <block>]
 ```
 
 - `to`: The recipient's address.
@@ -47,6 +47,6 @@ hhu tx estimate <to> [signature] [args...] [--data <hex>] [--from <address>] [--
 - `--block`: The [block](/docs/reference/utils#passing-values) to read the state from. Defaults to `latest`.
 
 ```console
-$ npx hhu tx estimate 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 "approve(address,uint256)" 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 1000 --network mainnet
+$ npx hat tx estimate 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 "approve(address,uint256)" 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 1000 --network mainnet
 47198
 ```

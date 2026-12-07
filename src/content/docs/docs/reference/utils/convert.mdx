@@ -1,6 +1,6 @@
 ---
 title: convert
-description: Reference of the hhu convert utilities, which convert values between common Ethereum representations
+description: Reference of the hat convert utilities, which convert values between common Ethereum representations
 ---
 
 These utilities convert values between common Ethereum representations.
@@ -10,14 +10,14 @@ These utilities convert values between common Ethereum representations.
 Formats an integer as a decimal amount with the given number of decimals. This is the inverse of `convert parse-units`.
 
 ```text
-hhu convert format-units <value> [decimals]
+hat convert format-units <value> [decimals]
 ```
 
 - `value`: The integer to format, in decimal or hex.
 - `decimals`: The number of decimals. Defaults to `18`.
 
 ```console
-$ npx hhu convert format-units 1500000 6
+$ npx hat convert format-units 1500000 6
 1.5
 ```
 
@@ -26,13 +26,13 @@ $ npx hhu convert format-units 1500000 6
 Converts a hex value to a decimal integer.
 
 ```text
-hhu convert from-hex <value>
+hat convert from-hex <value>
 ```
 
 - `value`: The hex value to convert, with or without the `0x` prefix.
 
 ```console
-$ npx hhu convert from-hex 0xff
+$ npx hat convert from-hex 0xff
 255
 ```
 
@@ -41,14 +41,14 @@ $ npx hhu convert from-hex 0xff
 Converts an amount of wei to ether, gwei, or wei.
 
 ```text
-hhu convert from-wei <value> [unit]
+hat convert from-wei <value> [unit]
 ```
 
 - `value`: The amount of wei to convert, in decimal or hex.
 - `unit`: The unit to convert to: `ether`, `gwei`, or `wei`. Defaults to `ether`.
 
 ```console
-$ npx hhu convert from-wei 1500000000 gwei
+$ npx hat convert from-wei 1500000000 gwei
 1.5
 ```
 
@@ -57,7 +57,7 @@ $ npx hhu convert from-wei 1500000000 gwei
 Pads a hex string to a given byte length, to the left unless `--right` is set.
 
 ```text
-hhu convert pad <value> [--length <bytes>] [--left | --right]
+hat convert pad <value> [--length <bytes>] [--left | --right]
 ```
 
 - `value`: The hex string to pad.
@@ -66,7 +66,7 @@ hhu convert pad <value> [--length <bytes>] [--left | --right]
 - `--right`: Pad to the right.
 
 ```console
-$ npx hhu convert pad 0xff --length 8
+$ npx hat convert pad 0xff --length 8
 0x00000000000000ff
 ```
 
@@ -75,14 +75,14 @@ $ npx hhu convert pad 0xff --length 8
 Parses a decimal amount into an integer with the given number of decimals. This is the inverse of `convert format-units`.
 
 ```text
-hhu convert parse-units <value> [decimals]
+hat convert parse-units <value> [decimals]
 ```
 
 - `value`: The decimal amount to parse, like `1.5`.
 - `decimals`: The number of decimals. Defaults to `18`.
 
 ```console
-$ npx hhu convert parse-units 1.5 6
+$ npx hat convert parse-units 1.5 6
 1500000
 ```
 
@@ -91,13 +91,13 @@ $ npx hhu convert parse-units 1.5 6
 Converts an address to its EIP-55 checksummed representation.
 
 ```text
-hhu convert to-checksum-address <address>
+hat convert to-checksum-address <address>
 ```
 
 - `address`: The address to convert.
 
 ```console
-$ npx hhu convert to-checksum-address 0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed
+$ npx hat convert to-checksum-address 0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed
 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed
 ```
 
@@ -106,13 +106,13 @@ $ npx hhu convert to-checksum-address 0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed
 Converts a non-negative integer to hex.
 
 ```text
-hhu convert to-hex <value>
+hat convert to-hex <value>
 ```
 
 - `value`: The integer to convert, in decimal or hex.
 
 ```console
-$ npx hhu convert to-hex 255
+$ npx hat convert to-hex 255
 0xff
 ```
 
@@ -121,13 +121,13 @@ $ npx hhu convert to-hex 255
 Converts an amount of ether, gwei, or wei to wei.
 
 ```text
-hhu convert to-wei <value> [unit]
+hat convert to-wei <value> [unit]
 ```
 
 - `value`: The amount to convert, like `1.5`.
 - `unit`: The unit of the amount: `ether`, `gwei`, or `wei`. Defaults to `ether`.
 
 ```console
-$ npx hhu convert to-wei 1.5
+$ npx hat convert to-wei 1.5
 1500000000000000000
 ```

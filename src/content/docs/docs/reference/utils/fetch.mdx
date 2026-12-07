@@ -1,6 +1,6 @@
 ---
 title: fetch
-description: Reference of the hhu fetch utilities, which read on-chain data like balances, nonces, and storage
+description: Reference of the hat fetch utilities, which read on-chain data like balances, nonces, and storage
 ---
 
 These utilities fetch on-chain data. They connect to the network selected with `--network`.
@@ -12,14 +12,14 @@ Without `--network`, they use the `default` [Network Config](/docs/reference/net
 Prints the balance of an address, in wei.
 
 ```text
-hhu fetch balance <address> [--block <block>]
+hat fetch balance <address> [--block <block>]
 ```
 
 - `address`: The address to check.
 - `--block`: The [block](/docs/reference/utils#passing-values) to read the state from. Defaults to `latest`.
 
 ```console
-$ npx hhu fetch balance 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 --network mainnet
+$ npx hat fetch balance 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 --network mainnet
 5801590281237777884
 ```
 
@@ -28,11 +28,11 @@ $ npx hhu fetch balance 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 --network mai
 Prints the latest block number.
 
 ```text
-hhu fetch block-number
+hat fetch block-number
 ```
 
 ```console
-$ npx hhu fetch block-number --network mainnet
+$ npx hat fetch block-number --network mainnet
 26545180
 ```
 
@@ -41,11 +41,11 @@ $ npx hhu fetch block-number --network mainnet
 Prints the chain ID.
 
 ```text
-hhu fetch chain-id
+hat fetch chain-id
 ```
 
 ```console
-$ npx hhu fetch chain-id --network mainnet
+$ npx hat fetch chain-id --network mainnet
 1
 ```
 
@@ -54,14 +54,14 @@ $ npx hhu fetch chain-id --network mainnet
 Prints the runtime bytecode of an address. It prints `0x` if there's no contract at that address.
 
 ```text
-hhu fetch code <address> [--block <block>]
+hat fetch code <address> [--block <block>]
 ```
 
 - `address`: The address to check.
 - `--block`: The [block](/docs/reference/utils#passing-values) to read the state from. Defaults to `latest`.
 
 ```console
-$ npx hhu fetch code 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 --network mainnet
+$ npx hat fetch code 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 --network mainnet
 0x608060405234801561001057600080fd5b50600436106101b95760003560e01c...
 ```
 
@@ -70,11 +70,11 @@ $ npx hhu fetch code 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 --network mainne
 Prints the gas price, in wei.
 
 ```text
-hhu fetch gas-price
+hat fetch gas-price
 ```
 
 ```console
-$ npx hhu fetch gas-price --network mainnet
+$ npx hat fetch gas-price --network mainnet
 79148005
 ```
 
@@ -83,14 +83,14 @@ $ npx hhu fetch gas-price --network mainnet
 Prints the nonce of an address.
 
 ```text
-hhu fetch nonce <address> [--block <block>]
+hat fetch nonce <address> [--block <block>]
 ```
 
 - `address`: The address to check.
 - `--block`: The [block](/docs/reference/utils#passing-values) to read the state from. Defaults to `latest`.
 
 ```console
-$ npx hhu fetch nonce 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 --network mainnet
+$ npx hat fetch nonce 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 --network mainnet
 5975
 ```
 
@@ -99,7 +99,7 @@ $ npx hhu fetch nonce 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 --network mainn
 Prints the 32-byte value of a storage slot.
 
 ```text
-hhu fetch storage <address> <slot> [--block <block>]
+hat fetch storage <address> <slot> [--block <block>]
 ```
 
 - `address`: The address to check.
@@ -107,6 +107,6 @@ hhu fetch storage <address> <slot> [--block <block>]
 - `--block`: The [block](/docs/reference/utils#passing-values) to read the state from. Defaults to `latest`.
 
 ```console
-$ npx hhu fetch storage 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 0 --network mainnet
+$ npx hat fetch storage 0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984 0 --network mainnet
 0x0000000000000000000000000000000000000000033b2e3c9fd0803ce8000000
 ```
