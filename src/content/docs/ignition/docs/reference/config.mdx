@@ -157,6 +157,8 @@ Default value: `undefined`
 
 The gas price, in wei, that Hardhat Ignition will use for legacy (non-EIP-1559) transactions. It's used on networks whose latest block has no `baseFeePerGas` and on Polygon (chain ID `137`). On other networks Hardhat Ignition sends EIP-1559 transactions and ignores this field. If it isn't set, Hardhat Ignition uses `eth_gasPrice`.
 
+Polygon Amoy (chain ID `80002`) is an exception: Hardhat Ignition always sends legacy transactions with a gas price of 32 gwei there, and ignores this field.
+
 Default value: `undefined`
 
 ### `disableFeeBumping`
