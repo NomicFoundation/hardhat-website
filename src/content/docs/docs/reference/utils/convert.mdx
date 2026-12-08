@@ -16,9 +16,9 @@ hhu convert format-units <value> [decimals]
 - `value`: The integer to format, in decimal or hex.
 - `decimals`: The number of decimals. Defaults to `18`.
 
-```console
-$ npx hhu convert format-units 1500000 6
-1.5
+```sh
+npx hhu convert format-units 1500000 6
+# 1.5
 ```
 
 ## convert from-hex
@@ -31,9 +31,9 @@ hhu convert from-hex <value>
 
 - `value`: The hex value to convert, with or without the `0x` prefix.
 
-```console
-$ npx hhu convert from-hex 0xff
-255
+```sh
+npx hhu convert from-hex 0xff
+# 255
 ```
 
 ## convert from-wei
@@ -47,9 +47,9 @@ hhu convert from-wei <value> [unit]
 - `value`: The amount of wei to convert, in decimal or hex.
 - `unit`: The unit to convert to: `ether`, `gwei`, or `wei`. Defaults to `ether`.
 
-```console
-$ npx hhu convert from-wei 1500000000 gwei
-1.5
+```sh
+npx hhu convert from-wei 1500000000 gwei
+# 1.5
 ```
 
 ## convert pad
@@ -65,9 +65,9 @@ hhu convert pad <value> [--length <bytes>] [--left | --right]
 - `--left`: Pad to the left.
 - `--right`: Pad to the right.
 
-```console
-$ npx hhu convert pad 0xff --length 8
-0x00000000000000ff
+```sh
+npx hhu convert pad 0xff --length 8
+# 0x00000000000000ff
 ```
 
 ## convert parse-units
@@ -81,9 +81,9 @@ hhu convert parse-units <value> [decimals]
 - `value`: The decimal amount to parse, like `1.5`.
 - `decimals`: The number of decimals. Defaults to `18`.
 
-```console
-$ npx hhu convert parse-units 1.5 6
-1500000
+```sh
+npx hhu convert parse-units 1.5 6
+# 1500000
 ```
 
 ## convert to-checksum-address
@@ -96,9 +96,9 @@ hhu convert to-checksum-address <address>
 
 - `address`: The address to convert.
 
-```console
-$ npx hhu convert to-checksum-address 0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed
-0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed
+```sh
+npx hhu convert to-checksum-address 0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed
+# 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed
 ```
 
 ## convert to-hex
@@ -111,9 +111,9 @@ hhu convert to-hex <value>
 
 - `value`: The integer to convert, in decimal or hex.
 
-```console
-$ npx hhu convert to-hex 255
-0xff
+```sh
+npx hhu convert to-hex 255
+# 0xff
 ```
 
 ## convert to-wei
@@ -127,7 +127,7 @@ hhu convert to-wei <value> [unit]
 - `value`: The amount to convert, like `1.5`.
 - `unit`: The unit of the amount: `ether`, `gwei`, or `wei`. Defaults to `ether`.
 
-```console
-$ npx hhu convert to-wei 1.5
-1500000000000000000
+```sh
+npx hhu convert to-wei 1.5
+# 1500000000000000000
 ```

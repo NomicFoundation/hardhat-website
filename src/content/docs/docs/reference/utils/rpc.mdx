@@ -18,7 +18,7 @@ hhu rpc <method> [params...]
 - `method`: The JSON-RPC method, like `eth_getBalance`.
 - `params`: The method params, in order. A param that is valid JSON, like `false`, `1`, or `'{"to":"0x..."}'`, is sent as JSON. Anything else, like `0x1` or `latest`, is sent as a string. Wrap JSON objects and arrays in single quotes, so your shell keeps the inner quotes.
 
-```console
-$ npx hhu rpc eth_getBalance 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 latest --network mainnet
-"0x5083639f65894ddc"
+```sh
+npx hhu rpc eth_getBalance 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 latest --network mainnet
+# "0x5083639f65894ddc"
 ```
