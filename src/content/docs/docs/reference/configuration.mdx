@@ -268,9 +268,8 @@ If write access to a directory is needed, please make sure that it doesn't conta
 - `blockTimestamp`: The value of `block.timestamp` in tests. Defaults to 1.
 - `blockGasLimit`: The `block.gaslimit` value during EVM execution. Set it to a number or bigint to enforce a limit, or to `false` to disable it. Disabled by default.
 - `transactionGasCap`: The maximum amount of gas a single transaction may use. Set it to a number or bigint to enforce a cap, or to `false` to disable it. Disabled by default.
-- `eip712Types`: Optional object to configure EIP-712 type collection for the [`eip712HashType`](/docs/reference/cheatcodes/utilities/eip712-hash-type) and [`eip712HashStruct`](/docs/reference/cheatcodes/utilities/eip712-hash-struct) cheatcodes. Disabled by default. See the [EIP-712 type hashing guide](/docs/guides/testing/eip712-types) for details.
-  - `include`: An array of glob patterns matching source files to collect EIP-712 struct types from. Required to enable type collection. Supports `*`, `**`, and `?` wildcards.
-  - `exclude`: An optional array of glob patterns matching source files to exclude from type collection.
+- `eip712Types`: Optional object to configure EIP-712 type collection for the [`eip712HashType`](/docs/reference/cheatcodes/utilities/eip712-hash-type) and [`eip712HashStruct`](/docs/reference/cheatcodes/utilities/eip712-hash-struct) cheatcodes. By default, every struct a test source reaches through its imports is collected. See the [EIP-712 type hashing guide](/docs/guides/testing/eip712-types) for details.
+  - `exclude`: An optional array of glob patterns matching source files to leave out of type collection. A matching file contributes no structs, even if it's the test's own source. Patterns are matched against source names: `contracts/Foo.sol` for a project file, `npm/<package>@<version>/...` for a dependency. Supports `*`, `**`, and `?` wildcards. Defaults to `[]`.
 - `forking`: Optional fork configuration options object. Defaults to none.
   - `url`: If set, all tests are run in fork mode using this url or remote name. Defaults to none.
   - `blockNumber`: Optional block number to pin the global state fork. If `url` is set, defaults to the latest block number.
