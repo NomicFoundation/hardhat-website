@@ -18,7 +18,7 @@ Returns the EIP-712 **struct hash** for a registered struct name (e.g. `"Mail"`)
 
 This is **not** the final signable digest. To produce the digest that `ecrecover` expects, combine the struct hash with a domain separator: `keccak256(abi.encodePacked("\x19\x01", domainSeparator, structHash))`. Alternatively, use [`eip712HashTypedData`](/docs/reference/cheatcodes/utilities/eip712-hash-typed-data) to compute the complete digest in one call.
 
-> **Note:** Requires the `test.solidity.eip712Types` configuration. See the [EIP-712 type hashing guide](/docs/guides/testing/eip712-types) for setup and full signing examples.
+> **Note:** A struct name is resolved against the structs declared in the test's source and its imports. See the [EIP-712 type hashing guide](/docs/guides/testing/eip712-types) for details and full signing examples.
 
 ### Example
 

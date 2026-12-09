@@ -16,7 +16,9 @@ The first two look up your project's struct definitions by name, avoiding hand-w
 
 ## Configuration
 
-`eip712HashType` and `eip712HashStruct` need a registry of struct types to resolve names. Enable this by adding an `eip712Types` block to your `hardhat.config.ts`:
+`eip712HashType` and `eip712HashStruct` resolve a struct name against the structs declared in the test's own source and in every file it imports, directly or transitively, npm dependencies included. No configuration is needed: a struct is available to a test as soon as the test can reach it through its imports.
+
+If two reachable files declare different structs with the same name, you can leave one of them out with the optional `exclude` setting in your `hardhat.config.ts`:
 
 ```ts
 // hardhat.config.ts
@@ -26,15 +28,14 @@ export default defineConfig({
   test: {
     solidity: {
       eip712Types: {
-        include: ["contracts/**", "test/contracts/**"],
-        // exclude: ["contracts/legacy/**"], // Optional
+        exclude: ["contracts/legacy/**"],
       },
     },
   },
 });
 ```
 
-> **Note:** To include structs from npm packages, match against the input source name used by solc (e.g. `"npm/@uniswap/permit2@*/src/interfaces/ISignatureTransfer.sol"`). For the full reference, see [Solidity tests configuration](/docs/reference/configuration#solidity-tests-configuration).
+> **Note:** `exclude` patterns are matched against source names: `contracts/Foo.sol` for a project file, or the input source name used by solc for an npm package (e.g. `"npm/@uniswap/permit2@*/src/interfaces/ISignatureTransfer.sol"`). For the full reference, see [Solidity tests configuration](/docs/reference/configuration#solidity-tests-configuration).
 
 ## Example
 
@@ -98,4 +99,4 @@ contract Eip712Test is Test {
 
 ## Duplicate struct names
 
-Each struct name must map to exactly one definition across the collected set. If two different structs share a name, the test run fails with error `HHE818`. To fix this, rename one of the structs or narrow your `include`/`exclude` globs. Identical definitions across multiple build infos are deduplicated silently.
+Each struct name must map to exactly one definition among the files a test reaches. If two reachable files declare different structs with the same name, looking that name up fails that test, and so does hashing any struct that references it. The test's own source takes precedence for a direct lookup. To fix a clash, rename one of the structs or leave one of the files out with `exclude`. Identical definitions in different files are deduplicated silently.
