@@ -1,0 +1,24 @@
+---
+title: rpc
+description: Reference of the hhu rpc utility, which sends JSON-RPC requests
+---
+
+This utility sends JSON-RPC requests. It connects to the network selected with `--network`.
+
+Without `--network`, it uses the `default` [Network Config](/docs/reference/network-manager#calling-it-without-parameters). Unless you've changed it, that's a new simulated network on every run.
+
+## rpc
+
+Sends a JSON-RPC request and prints its result as JSON.
+
+```text
+hhu rpc <method> [params...]
+```
+
+- `method`: The JSON-RPC method, like `eth_getBalance`.
+- `params`: The method params, in order. A param that is valid JSON, like `false`, `1`, or `'{"to":"0x..."}'`, is sent as JSON. Anything else, like `0x1` or `latest`, is sent as a string. Wrap JSON objects and arrays in single quotes, so your shell keeps the inner quotes.
+
+```sh
+npx hhu rpc eth_getBalance 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 latest --network mainnet
+# "0x5083639f65894ddc"
+```
