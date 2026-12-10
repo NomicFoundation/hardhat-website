@@ -43,13 +43,17 @@ Cheatcode 'eip712HashType(string,string)' is not supported by Hardhat.
 
 ## Why
 
-These overloads read struct definitions from a generated bindings file at the given path. Hardhat 3 does not use bindings files. Instead, it collects struct definitions directly from your Solidity sources, based on the `eip712Types` setting in `hardhat.config.ts`. Because there is no file to point at, the `bindingsPath` argument has no meaning.
+These overloads read struct definitions from a generated bindings file at the given path. Hardhat 3 does not use bindings files. Instead, it collects struct definitions directly from your Solidity sources: every struct declared in the test's own source or in any file it imports, directly or transitively. Because there is no file to point at, the `bindingsPath` argument has no meaning.
 
 ## How to migrate
 
-### 1. Configure which sources contain your structs
+### 1. Translate your `[bind_json]` settings
 
-Replace the `[bind_json]` section of `foundry.toml` with an `eip712Types` block in `hardhat.config.ts`. The `include` and `exclude` entries carry over. The `out` path has no equivalent, since no bindings file is generated. If you previously relied on multiple bindings files, include the sources behind all of them.
+Hardhat doesn't read `[bind_json]`. Its settings map to Hardhat as follows:
+
+- `out`: no equivalent, since no bindings file is generated.
+- `include`: no equivalent. A struct is available to a test as soon as the test reaches its source through its imports, which it usually already does through the contract it tests or the struct values it encodes. A test that only calls `eip712HashType` and never uses the struct type itself may not, so import the struct's source there.
+- `exclude`: carries over to `eip712Types.exclude` in `hardhat.config.ts`.
 
 Before:
 
@@ -71,7 +75,6 @@ export default defineConfig({
   test: {
     solidity: {
       eip712Types: {
-        include: ["src/interfaces/IPermit.sol", "test/mocks/EIP712Types.sol"],
         exclude: ["src/legacy/OldPermit.sol"],
       },
     },
@@ -79,7 +82,7 @@ export default defineConfig({
 });
 ```
 
-Entries are matched against solc source names and may be exact paths or globs such as `"src/**"`. For structs from npm packages, use the package's source name, for example `"npm/@uniswap/permit2@*/src/interfaces/ISignatureTransfer.sol"`.
+Patterns are matched against solc source names and may be exact paths or globs such as `"src/legacy/**"`. For an npm package, use its source name, for example `"npm/@uniswap/permit2@*/src/interfaces/ISignatureTransfer.sol"`.
 
 See [EIP-712 type hashing in Solidity tests](/docs/guides/testing/eip712-types) for details.
 
@@ -101,7 +104,7 @@ bytes32 structHash = vm.eip712HashStruct("Withdraw", abi.encode(withdraw));
 
 ### 3. Resolve duplicate struct names
 
-Every struct name must map to exactly one definition across the included sources. If two different structs share a name, Hardhat reports error [`HHE818`](/docs/reference/errors#hhe818-duplicate-eip-712-struct-name). Either rename one of the structs, or adjust the `include`/`exclude` patterns and pass the full type definition instead of the name at the remaining call sites:
+Each struct name must map to exactly one definition among the files a test reaches. If two reachable files declare different structs with the same name, looking that name up fails the test. To fix it, rename one of the structs, or leave one of the files out with `eip712Types.exclude` (see step 1). You can also pass the full type definition instead of the name at the affected call sites:
 
 ```solidity
 vm.eip712HashType("Withdraw(address spoke,uint256 reserveId,uint256 amount)");
@@ -110,8 +113,11 @@ vm.eip712HashType("Withdraw(address spoke,uint256 reserveId,uint256 amount)");
 ## Troubleshooting
 
 - **`Cheatcode 'eip712HashType(string,string)' is not supported by Hardhat`** (or the `eip712HashStruct(string,string,bytes)` equivalent): a call still passes a `bindingsPath`. See step 2.
-- **`vm.eip712HashType: unknown EIP-712 type name 'Withdraw'`** (or the `vm.eip712HashStruct` equivalent): the struct's source is not matched by `eip712Types.include`, or is removed by `exclude`. See step 1.
-- **`HHE818: Two different EIP-712 struct definitions named "Withdraw" were found`**: two different structs share a name. See step 3.
+- **``EIP-712 type `Withdraw` was not found``**: the test doesn't reach the struct's source through its imports. Import it. See step 1.
+- **``EIP-712 type `Withdraw` cannot be used: struct is declared only in a file excluded from EIP-712 type collection``**: `eip712Types.exclude` matches the struct's source. See step 1.
+- **``EIP-712 type `Withdraw` cannot be used: conflicting definitions in: ...``**: two reachable files declare different structs with that name. See step 3.
+- **``EIP-712 type `Withdraw` cannot be used: struct references ambiguously-named type: `Permit` ``**: a member of `Withdraw` uses a type whose name has conflicting definitions. Apply step 3 to that type.
+- **`` `include` is no longer supported ``**: `test.solidity.eip712Types.include` was removed in Hardhat 3.25.0. Delete it. See step 1.
 
 ## See also
 
