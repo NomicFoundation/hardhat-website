@@ -8,30 +8,40 @@ description: isContext cheatcode documentation
 ### Signature
 
 ```solidity
-enum ExecutionContext {
-  /// Test group execution context (test, coverage or snapshot).
+enum ForgeContext {
+  // Test group execution context (test, coverage or snapshot).
   TestGroup,
-  /// Test execution context.
+  // `forge test` execution context.
   Test,
-  /// Code coverage execution context.
+  // `forge coverage` execution context.
   Coverage,
-  /// Gas snapshot execution context.
+  // `forge snapshot` execution context.
   Snapshot,
-  /// Unknown execution context.
+  // Script group execution context (dry run, broadcast or resume).
+  ScriptGroup,
+  // `forge script` execution context.
+  ScriptDryRun,
+  // `forge script --broadcast` execution context.
+  ScriptBroadcast,
+  // `forge script --resume` execution context.
+  ScriptResume,
+  // Unknown `forge` execution context.
   Unknown
 }
-function isContext(
-  ExecutionContext context
-) external view returns (bool result);
+function isContext(ForgeContext context) external view returns (bool result);
 ```
 
 ### Description
 
-Returns true if the test was executed in given context.
+Returns true if the test was executed in given context. The `ForgeContext` enum is declared in forge-std's `VmSafe`.
+
+In Hardhat, Solidity tests always run in the `Test` context, including with `--coverage` and `--snapshot`. `isContext` returns `true` for `Test` and `TestGroup`, and `false` for every other value.
 
 ### Examples
 
 ```solidity
-assertEq(vm.isContext(Vm.ExecutionContext.Test), true);
-assertEq(vm.isContext(Vm.ExecutionContext.TestGroup), true);
+import { VmSafe } from "forge-std/Vm.sol";
+
+assertEq(vm.isContext(VmSafe.ForgeContext.Test), true);
+assertEq(vm.isContext(VmSafe.ForgeContext.TestGroup), true);
 ```

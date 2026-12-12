@@ -8,6 +8,10 @@ description: parseTomlType cheatcode documentation
 ```solidity
 function parseTomlType(
   string calldata toml,
+  string calldata typeDescription
+) external pure returns (bytes memory);
+function parseTomlType(
+  string calldata toml,
   string calldata key,
   string calldata typeDescription
 ) external pure returns (bytes memory);
@@ -15,4 +19,4 @@ function parseTomlType(
 
 ### Description
 
-Parses a string of TOML data at `key` and coerces it to type corresponding to `typeDescription`.
+Parses a string of TOML data at `key` and coerces it to type corresponding to `typeDescription`. Without `key`, it parses the whole document.

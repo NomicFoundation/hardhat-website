@@ -11,9 +11,9 @@ struct Chain {
   string name;
   /// The chain's Chain ID.
   uint256 chainId;
-  /// The chain's alias. (i.e. what gets specified in `foundry.toml`).
+  /// The chain's alias, such as `mainnet`.
   string chainAlias;
-  /// A default RPC endpoint for this chain.
+  /// The RPC URL configured for this alias in `test.solidity.forking.rpcEndpoints`, or an empty string.
   string rpcUrl;
 }
 function getChain(
