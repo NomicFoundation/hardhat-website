@@ -29,6 +29,8 @@ Read the [Deployment artifacts section](/ignition/docs/explanations/deployment-a
 
 If you've previously executed a deployment and need to make adjustments, you can continue from where you left off by reusing the current deployment artifacts. Simply reconnect to the same network and keep the same deployment ID (either manually or by keeping the default).
 
+On a local node with chain ID `31337`, such as one started with `hardhat node`, a deployment can only be extended while that node keeps running. Hardhat Ignition records which node instance each deployment ran on, and if the node was restarted since then, it deletes the deployment folder and deploys from scratch.
+
 You can add new `Future` objects to your existing Ignition Modules, and you can also add entirely new modules. All of the additions can make use of the previously existing `Future` objects and modules.
 
 Hardhat Ignition will figure out how to pick up from where it left off last time, and continue with executing the new modifications.
@@ -59,7 +61,15 @@ To execute a deployment using parameters, you need to use the `--parameters` arg
 
 <Run command="hardhat ignition deploy ignition/modules/Apollo.ts --parameters ignition/parameters.json" />
 
-To pass a `bigint` as a Module parameter, you can encode it as a string. Any string parameter value that matches the regex `/\d+n/` will be converted to a `bigint` before being passed to the module, for instance the `endowment` parameter in the following example:
+If the value of `--parameters` doesn't end in `.json` or `.json5`, it's parsed as an inline JSON5 string instead of a file path:
+
+<Run
+  command={`hardhat ignition deploy ignition/modules/Apollo.ts --parameters "{ Apollo: { name: 'Saturn V' } }"`}
+/>
+
+If you don't pass `--parameters`, Hardhat Ignition looks for a file named `<ModuleId>.config.json` in your `ignition` folder, for example `ignition/Apollo.config.json`, and uses it if it exists.
+
+To pass a `bigint` as a Module parameter, you can encode it as a string. Any string parameter value that matches the regex `/^\d+n$/` will be converted to a `bigint` before being passed to the module, for instance the `endowment` parameter in the following example:
 
 ```json
 {
@@ -68,6 +78,8 @@ To pass a `bigint` as a Module parameter, you can encode it as a string. Any str
   }
 }
 ```
+
+A plain number larger than `Number.MAX_SAFE_INTEGER` (`9007199254740991`) is rejected with an error, so large values must use this string form.
 
 You can also define global parameters that will be available to all modules. To do this, define a `$global` key in the parameters file:
 

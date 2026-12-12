@@ -52,7 +52,7 @@ Default value: `4`
 
 The number of confirmations Hardhat Ignition waits before considering a transaction as complete. This provides control over block re-org risk.
 
-Default value: `5`
+Default value: `5`, or `1` on networks that mine a block for every transaction (automining), such as Hardhat's simulated networks
 
 ### `disableFeeBumping`
 
@@ -71,6 +71,39 @@ Default value: `10`
 The time in milliseconds that Hardhat Ignition will wait between retries when a transaction fails due to a network error.
 
 Default value: `1_000` (1 second)
+
+### `strategyConfig`
+
+Configuration for deployment strategies, keyed by strategy name. The `create2` strategy needs a `salt`; without it, `--strategy create2` fails with an error. See the [create2 guide](/ignition/docs/guides/create2) for details.
+
+```ts
+ignition: {
+  strategyConfig: {
+    create2: {
+      salt: "0x0000000000000000000000000000000000000000000000000000000000000000",
+    },
+  },
+},
+```
+
+Default value: `undefined`
+
+## Ignition folder
+
+Hardhat Ignition reads modules from `ignition/modules`, writes deployments to `ignition/deployments`, and looks for `<ModuleId>.config.json` parameter files in `ignition`. You can change that folder with `paths.ignition`:
+
+```ts
+// hardhat.config.ts
+import { defineConfig } from "hardhat/config";
+
+export default defineConfig({
+  paths: {
+    ignition: "deploy",
+  },
+});
+```
+
+The modules you deploy must then be inside `deploy/modules`.
 
 ## Network configuration options
 
@@ -122,7 +155,9 @@ Default value: `undefined`
 
 ### `gasPrice`
 
-The gas price, in wei, that Hardhat Ignition will use for gas fee calculations when sending transactions. **This field only applies to deployments on the Polygon network. It will not be used on other networks even if set.**
+The gas price, in wei, that Hardhat Ignition will use for legacy (non-EIP-1559) transactions. It's used on networks whose latest block has no `baseFeePerGas` and on Polygon (chain ID `137`). On other networks Hardhat Ignition sends EIP-1559 transactions and ignores this field. If it isn't set, Hardhat Ignition uses `eth_gasPrice`.
+
+Polygon Amoy (chain ID `80002`) is an exception: Hardhat Ignition always sends legacy transactions with a gas price of 32 gwei there, and ignores this field.
 
 Default value: `undefined`
 
