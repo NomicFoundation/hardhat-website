@@ -29,7 +29,7 @@ Mail memory m = Mail({
     contents: "hello"
 });
 
-bytes32 hash = cheats.eip712HashStruct("Mail", abi.encode(m));
+bytes32 hash = vm.eip712HashStruct("Mail", abi.encode(m));
 ```
 
 ### SEE ALSO

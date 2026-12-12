@@ -33,23 +33,23 @@ Read an environment variable as `bytes` or `bytes[]`.
 With environment variable `BYTES_VALUE=0x7109709ECfa91a80626fF3989D68f67F5b1DD12D`;
 
 ```solidity
-bytes memory key = "BYTES_VALUE";
-bytes expected = hex"7109709ECfa91a80626fF3989D68f67F5b1DD12D";
-bytes output = cheats.envBytes(key);
+string memory key = "BYTES_VALUE";
+bytes memory expected = hex"7109709ECfa91a80626fF3989D68f67F5b1DD12D";
+bytes memory output = vm.envBytes(key);
 assertEq(output, expected);
 ```
 
 #### Array
 
-With environment variable `BYTES_VALUE=0x7109709ECfa91a80626fF3989D68f67F5b1DD12D,0x00`;
+With environment variable `BYTES_VALUES=0x7109709ECfa91a80626fF3989D68f67F5b1DD12D,0x00`;
 
 ```solidity
-bytes memory key = "BYTES_VALUES";
-bytes memory delimiter = ",";
+string memory key = "BYTES_VALUES";
+string memory delimiter = ",";
 bytes[] memory expected = new bytes[](2);
 expected[0] = hex"7109709ECfa91a80626fF3989D68f67F5b1DD12D";
 expected[1] = hex"00";
-bytes[] memory output = cheats.envBytes(key, delimiter);
+bytes[] memory output = vm.envBytes(key, delimiter);
 for (uint i = 0; i < expected.length; ++i) {
     assert(keccak256(abi.encodePacked((output[i]))) == keccak256(abi.encodePacked((expected[i]))));
 }
