@@ -1,0 +1,62 @@
+---
+title: Signing transactions with external keys
+description: How to use a Hardhat plugin to sign transactions with a hardware wallet or a cloud key management service
+sidebar:
+  label: Signing with external keys
+  order: 8
+---
+
+Use the `NetworkHooks#resolveAccountSigner` Hook to sign transactions with keys stored outside Hardhat, such as in a hardware wallet or a cloud key management service. Hardhat fills and sends the transaction, and your plugin provides the signature.
+
+## Add a network Hook Handler
+
+Add a `resolveAccountSigner` handler to your plugin's network Hooks. In this example, `getExternalAccount` looks up an account in your signing service and returns `undefined` if the service doesn't handle that address.
+
+```ts title="src/hooks/network.ts"
+import type { NetworkHooks } from "hardhat/types/hooks";
+
+import { getExternalAccount } from "../external-accounts.js";
+
+export default async (): Promise<Partial<NetworkHooks>> => ({
+  async resolveAccountSigner(context, networkConnection, from, next) {
+    const account = getExternalAccount(from);
+
+    if (account === undefined) {
+      return next(context, networkConnection, from);
+    }
+
+    return {
+      signTransaction: (transaction) => account.signDigest(transaction.hash),
+    };
+  },
+});
+```
+
+Register the network Hook Handlers in your plugin's entry point.
+
+```ts title="src/index.ts"
+import { definePlugin } from "hardhat/plugins";
+
+export default definePlugin({
+  id: "hardhat-external-signer",
+  hookHandlers: {
+    network: () => import("./hooks/network.js"),
+  },
+});
+```
+
+The `from` argument is a lowercase, `0x`-prefixed address. Return an `AccountSigner` for addresses your plugin handles and call `next` for other addresses. If the Hook chain returns `undefined`, Hardhat continues with its usual account handling.
+
+## Sign and send a transaction
+
+Set `from` to the external account's address in your `eth_sendTransaction` request. Hardhat calls the Hook after filling in the gas limit and fees, on both HTTP and simulated networks.
+
+When the Hook returns a signer, Hardhat gets the network's chain ID, fills in the nonce if needed, and passes the `UnsignedTransaction` to `signTransaction`. Sign `transaction.hash` directly. It's the hash of the serialized unsigned transaction, which is available as `transaction.serialized` alongside the decoded fields.
+
+Return a `Secp256k1Signature` with `r` and `s` as `bigint` values and `yParity` set to `0` or `1`. Hardhat normalizes high-S signatures, verifies that the signature matches `from`, and submits the signed transaction with `eth_sendRawTransaction`.
+
+The `AccountSigner`, `UnsignedTransaction`, and `Secp256k1Signature` types are exported from `hardhat/types/network`.
+
+## Learn more
+
+To learn how `next` passes control to the next Hook Handler, read the explanation of [Chained Hooks](/docs/plugin-development/explanations/hooks#chained-hooks).
