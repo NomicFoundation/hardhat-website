@@ -60,11 +60,16 @@ it("should throw a plugin error if the myAccountIndex is too high with respect t
     async () => {
       await hre.network.create("withMyAccountIndexTooHigh");
     },
-    HardhatPluginError, // Import it from "hardhat/plugins"
-    "hardhat-plugin-template: Invalid index 100000 for myAccount when connecting to network withMyAccountIndexTooHigh",
+    {
+      name: "HardhatPluginError",
+      message:
+        "Invalid index 100000 for myAccount when connecting to network withMyAccountIndexTooHigh",
+    },
   );
 });
 ```
+
+`assert.rejects` compares each property of the object with the thrown error, so the test checks both the error type and its message. A string passed as the third argument would only be the message of the assertion failure, and wouldn't be compared with the error.
 
 Run `pnpm test` to verify both tests pass.
 

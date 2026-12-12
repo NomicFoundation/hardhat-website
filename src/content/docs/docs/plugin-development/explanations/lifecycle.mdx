@@ -87,17 +87,21 @@ Later in the initialization process, Hardhat runs the different Hook Handlers in
 
 The only difference from config Hook Handlers is that they don't have access to the Hook Context, as they're executed before it's created.
 
+The `config` Hooks run in this order: `extendUserConfig`, `validateUserConfig`, `resolveUserConfig`, and finally `validateResolvedConfig`, which validates the resolved config.
+
+Config Hooks run before Global Options are resolved, so they can't read Global Option values.
+
 To learn more about this process, read the [Config System explanation](/docs/plugin-development/explanations/config).
 
 #### Global Options resolution
 
-Each plugin can define an array of Global Option definitions. Hardhat resolves them so their names don't clash with one another.
+Each plugin can define an array of Global Option definitions. Hardhat combines them into a single list. If two plugins define a Global Option with the same name, Hardhat throws an error.
 
 Then, their values are read from the command line arguments or the environment variables.
 
 #### Tasks definitions resolution
 
-Finally, Hardhat resolves the Tasks definitions by combining all the `tasks` arrays from each plugin into a single list. It then iterates through this list to create the `hre.tasks` object.
+Then, Hardhat resolves the Tasks definitions by combining all the `tasks` arrays from each plugin into a single list. It then iterates through this list to create the `hre.tasks` object.
 
 This process runs multiple validations, including checking that:
 
@@ -105,6 +109,10 @@ This process runs multiple validations, including checking that:
 - Any subtask is defined after its parent task
 
 It also defines the order in which task overrides run. When multiple plugins override a task, Hardhat runs their actions in reverse order, starting with the last plugin in the list.
+
+#### The `hre` `created` Hook
+
+Finally, Hardhat runs the Hook Handlers of the `created` Hook in the `hre` category, passing them the new Hardhat Runtime Environment. This is the first Hook whose handlers receive the full Hardhat Runtime Environment, including the resolved config and Global Options, so plugins can use it to initialize their own state or add fields to `hre`.
 
 ## Hook Handlers' lifecycle
 
