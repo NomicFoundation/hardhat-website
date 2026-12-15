@@ -179,6 +179,15 @@
         "safe",
         "multisig"
       ]
+    },
+    {
+      "name": "hardhat-nodecode-audit",
+      "website": "https://nodecode.ai/cyber",
+      "npmPackage": "hardhat-nodecode-audit",
+      "author": "Foresight Labs",
+      "authorUrl": "https://nodecode.ai",
+      "description": "Reviews your Solidity contracts for security issues with the Nodecode Cyber v1 API, an OpenAI-compatible LLM. Adds the nodecode-audit task.",
+      "tags": ["security", "audit", "AI", "solidity"]
     }
   ]
 }
