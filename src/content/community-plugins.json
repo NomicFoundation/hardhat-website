@@ -179,6 +179,15 @@
         "safe",
         "multisig"
       ]
+    },
+    {
+      "name": "@paymos/hardhat",
+      "website": "https://paymos.io/docs/server-sdks",
+      "npmPackage": "@paymos/hardhat",
+      "author": "Paymos Labs",
+      "authorUrl": "https://paymos.io/",
+      "description": "Zero-runtime-dependency Hardhat 3 plugin for Paymos custodial crypto payment verification, offline webhook HMAC-SHA256 validation, server clock-skew checks, Hosted Checkout validation, and canonical EVM network metadata",
+      "tags": ["payments", "stablecoins", "webhooks", "testing"]
     }
   ]
 }
